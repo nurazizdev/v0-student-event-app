@@ -1,6 +1,7 @@
 'use client';
 
 import { questionsData } from '@/lib/questions-data';
+import { useState } from 'react';
 
 interface QuestionViewProps {
   bosqich: 1 | 2;
@@ -11,6 +12,7 @@ interface QuestionViewProps {
 
 export function QuestionView({ bosqich, cardNumber, onBack, onDone }: QuestionViewProps) {
   const card = questionsData.find((c) => c.bosqich === bosqich && c.number === cardNumber);
+  const [selectedAnswers, setSelectedAnswers] = useState<number[]>([]);
 
   if (!card) {
     return (
@@ -28,6 +30,12 @@ export function QuestionView({ bosqich, cardNumber, onBack, onDone }: QuestionVi
         backgroundAttachment: 'fixed',
       }}
     >
+      {/* Cinematic flickering candlelight overlay */}
+      <div className="fixed inset-0 pointer-events-none" style={{
+        background: `radial-gradient(ellipse at center, rgba(184, 134, 11, 0.1) 0%, rgba(0, 0, 0, 0.4) 100%)`,
+        animation: 'flicker 4s ease-in-out infinite',
+      }}></div>
+
       {/* Parchment texture overlay */}
       <div className="fixed inset-0 pointer-events-none opacity-5" style={{
         backgroundImage: `repeating-linear-gradient(
@@ -39,89 +47,153 @@ export function QuestionView({ bosqich, cardNumber, onBack, onDone }: QuestionVi
         )`,
       }}></div>
 
+      {/* Victorian botanical watermark */}
+      <div className="fixed inset-0 pointer-events-none opacity-3" style={{
+        backgroundImage: `radial-gradient(ellipse at 20% 80%, rgba(184, 134, 11, 0.3) 0%, transparent 50%),
+                          radial-gradient(ellipse at 80% 20%, rgba(184, 134, 11, 0.3) 0%, transparent 50%)`,
+      }}></div>
+
+      <style>{`
+        @keyframes flicker {
+          0%, 100% { opacity: 0.95; }
+          25% { opacity: 0.92; }
+          50% { opacity: 0.98; }
+          75% { opacity: 0.93; }
+        }
+      `}</style>
+
       {/* Content */}
       <div className="relative z-10 flex flex-col h-full">
         {/* Header with Back Button */}
         <div className="mb-8">
           <button
             onClick={onBack}
-            className="text-amber-200 hover:text-amber-100 font-light tracking-widest transition-colors flex items-center gap-2 text-sm"
+            className="text-amber-300 hover:text-amber-200 font-light tracking-widest transition-colors flex items-center gap-3 text-2xl"
           >
             ← Return to Library
           </button>
         </div>
 
         {/* Main Content */}
-        <div className="flex-1 flex flex-col items-center justify-center gap-14">
-          {/* Book Title with Ornate Border */}
+        <div className="flex-1 flex flex-col items-center justify-center gap-16 px-12">
+          {/* Book Title with Ornate Parchment Frame */}
           <div className="text-center">
-            <div className="inline-block relative">
-              {/* Decorative frame */}
-              <div className="absolute inset-0 border-2 border-amber-600 rounded-sm" style={{ top: '8px', left: '8px' }}></div>
-              
-              <div className="relative px-10 py-6 border-2 border-amber-600 bg-gray-900 rounded-sm bg-opacity-90">
-                {/* Corner decorations */}
-                <div className="absolute -top-2 -left-2 w-4 h-4 border-t-2 border-l-2 border-amber-600"></div>
-                <div className="absolute -top-2 -right-2 w-4 h-4 border-t-2 border-r-2 border-amber-600"></div>
-                <div className="absolute -bottom-2 -left-2 w-4 h-4 border-b-2 border-l-2 border-amber-600"></div>
-                <div className="absolute -bottom-2 -right-2 w-4 h-4 border-b-2 border-r-2 border-amber-600"></div>
+            <div 
+              className="inline-block relative px-16 py-10 rounded-lg shadow-2xl border-4 border-amber-700"
+              style={{
+                background: `linear-gradient(135deg, rgba(184, 134, 11, 0.15) 0%, rgba(160, 120, 50, 0.1) 100%), 
+                           linear-gradient(to bottom, #2d2620, #1a1410)`,
+                boxShadow: `0 0 40px rgba(184, 134, 11, 0.3), inset 0 0 20px rgba(184, 134, 11, 0.1)`,
+              }}
+            >
+              {/* Corner ornaments */}
+              <div className="absolute -top-3 -left-3 w-6 h-6 border-t-4 border-l-4 border-amber-700"></div>
+              <div className="absolute -top-3 -right-3 w-6 h-6 border-t-4 border-r-4 border-amber-700"></div>
+              <div className="absolute -bottom-3 -left-3 w-6 h-6 border-b-4 border-l-4 border-amber-700"></div>
+              <div className="absolute -bottom-3 -right-3 w-6 h-6 border-b-4 border-r-4 border-amber-700"></div>
 
-                <p className="text-amber-50 font-serif text-4xl font-bold leading-tight">
-                  {card.bookName}
-                </p>
-              </div>
+              <p className="text-amber-50 font-serif text-6xl font-black leading-tight tracking-wider drop-shadow-lg">
+                {card.bookName}
+              </p>
             </div>
           </div>
 
-          {/* Elegant divider */}
-          <div className="flex items-center justify-center gap-3">
-            <div className="w-8 h-px bg-gradient-to-r from-transparent to-amber-600"></div>
-            <svg className="w-4 h-4 text-amber-600" fill="currentColor" viewBox="0 0 24 24">
-              <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8zm3.5-9c.83 0 1.5-.67 1.5-1.5S16.33 8 15.5 8 14 8.67 14 9.5s.67 1.5 1.5 1.5zm-7 0c.83 0 1.5-.67 1.5-1.5S9.33 8 8.5 8 7 8.67 7 9.5 7.67 11 8.5 11zm3.5 6.5c2.33 0 4.31-1.46 5.11-3.5H6.89c.8 2.04 2.78 3.5 5.11 3.5z" />
+          {/* Hand-inked calligraphy style divider */}
+          <div className="flex items-center justify-center gap-6 w-full max-w-4xl py-4">
+            <div className="flex-1 h-1 bg-gradient-to-r from-transparent via-amber-700 to-transparent"></div>
+            <svg className="w-8 h-8 text-amber-700 flex-shrink-0" fill="currentColor" viewBox="0 0 24 24">
+              <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2z" />
             </svg>
-            <div className="w-8 h-px bg-gradient-to-l from-transparent to-amber-600"></div>
+            <div className="flex-1 h-1 bg-gradient-to-l from-transparent via-amber-700 to-transparent"></div>
           </div>
 
-          {/* All Three Questions Display */}
-          <div className="w-full max-w-3xl space-y-12">
-            {card.questions.map((question, index) => (
-              <div key={index} className="relative pl-8">
-                {/* Question number with ornate circle */}
-                <div className="absolute left-0 top-0">
-                  <div className="relative">
-                    <div className="w-8 h-8 border-2 border-amber-600 rounded-full flex items-center justify-center">
-                      <span className="text-amber-600 font-serif font-bold text-sm">{String.fromCharCode(64 + index + 1)}</span>
+          {/* Questions with Wax-Seal Option Buttons */}
+          <div className="w-full max-w-5xl space-y-20">
+            {card.questions.map((question, qIndex) => (
+              <div key={qIndex} className="flex flex-col items-center gap-8">
+                {/* Question display */}
+                <div className="text-center max-w-3xl">
+                  <div className="flex items-start gap-6 justify-center">
+                    {/* Large ornate number badge */}
+                    <div className="flex-shrink-0 relative w-20 h-20 flex items-center justify-center">
+                      <div 
+                        className="absolute inset-0 rounded-full border-4 border-amber-700 shadow-lg"
+                        style={{
+                          background: `radial-gradient(circle at 30% 30%, rgba(184, 134, 11, 0.4), rgba(184, 134, 11, 0.1))`,
+                        }}
+                      ></div>
+                      <span className="text-6xl font-serif font-black text-amber-100 relative z-10">
+                        {qIndex + 1}
+                      </span>
+                    </div>
+
+                    {/* Question text */}
+                    <div className="flex-1 text-left pt-2">
+                      <p className="text-4xl font-serif font-light text-amber-50 leading-relaxed">
+                        {question}
+                      </p>
                     </div>
                   </div>
                 </div>
 
-                {/* Question text */}
-                <div className="border-l-2 border-amber-600 pl-6 py-2">
-                  <p className="text-xl font-serif font-light text-amber-50 leading-relaxed italic">
-                    {question}
-                  </p>
+                {/* Wax-seal answer options */}
+                <div className="flex gap-12 justify-center flex-wrap">
+                  {[1, 2, 3].map((optionNum) => (
+                    <button
+                      key={optionNum}
+                      onClick={() => {
+                        const newAnswers = [...selectedAnswers];
+                        newAnswers[qIndex] = optionNum;
+                        setSelectedAnswers(newAnswers);
+                      }}
+                      className={`
+                        relative w-36 h-36 rounded-full font-serif font-black text-5xl
+                        transition-all duration-300 transform
+                        flex items-center justify-center
+                        shadow-2xl hover:shadow-xl
+                        ${
+                          selectedAnswers[qIndex] === optionNum
+                            ? 'scale-110 bg-amber-600 text-gray-900 border-4 border-amber-400'
+                            : 'bg-amber-700 hover:bg-amber-600 text-amber-50 border-4 border-amber-600 hover:scale-105'
+                        }
+                      `}
+                      style={{
+                        background: selectedAnswers[qIndex] === optionNum
+                          ? `radial-gradient(circle at 30% 30%, rgba(255, 200, 100, 0.6), #B8860B)`
+                          : `radial-gradient(circle at 30% 30%, rgba(184, 134, 11, 0.5), #92620A)`,
+                        clipPath: 'polygon(50% 0%, 100% 38%, 82% 100%, 50% 85%, 18% 100%, 0% 38%)',
+                      }}
+                    >
+                      <span className="drop-shadow-lg">{optionNum}</span>
+                      {selectedAnswers[qIndex] === optionNum && (
+                        <div className="absolute inset-0 rounded-full border-4 border-amber-300 animate-pulse"></div>
+                      )}
+                    </button>
+                  ))}
                 </div>
               </div>
             ))}
           </div>
 
           {/* Decorative footer divider */}
-          <div className="flex items-center justify-center gap-4 pt-8">
-            <div className="w-16 h-px bg-gradient-to-r from-transparent to-amber-600"></div>
-            <div className="w-2 h-2 bg-amber-600 rounded-full"></div>
-            <div className="w-16 h-px bg-gradient-to-l from-transparent to-amber-600"></div>
+          <div className="flex items-center justify-center gap-4 pt-16">
+            <div className="w-20 h-1 bg-gradient-to-r from-transparent to-amber-700"></div>
+            <div className="w-3 h-3 bg-amber-700 rounded-full"></div>
+            <div className="w-20 h-1 bg-gradient-to-l from-transparent to-amber-700"></div>
           </div>
         </div>
 
-        {/* Done Button */}
-        <div className="flex gap-4 justify-center mt-12">
+        {/* Completion Button */}
+        <div className="flex gap-8 justify-center mt-16 flex-wrap">
           <button
             onClick={onDone}
             className="
-              px-12 py-4 rounded-sm border-2 border-amber-600
+              px-16 py-6 rounded-lg border-4 border-amber-600
               bg-amber-600 hover:bg-amber-700 text-gray-900
-              font-serif font-bold text-lg tracking-wider
-              transition-all duration-300 hover:shadow-lg
+              font-serif font-black text-3xl tracking-wider
+              transition-all duration-300 hover:shadow-2xl
+              transform hover:scale-105 active:scale-95
+              drop-shadow-lg
             "
           >
             ✓ Mark as Read
