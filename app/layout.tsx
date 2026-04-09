@@ -1,11 +1,12 @@
 import type { Metadata } from 'next'
-import { Geist, Geist_Mono, Merriweather } from 'next/font/google'
+import { Geist, Geist_Mono, Cormorant_Garamond, Playfair_Display } from 'next/font/google'
 import { Analytics } from '@vercel/analytics/next'
 import './globals.css'
 
 const _geist = Geist({ subsets: ["latin"] });
 const _geistMono = Geist_Mono({ subsets: ["latin"] });
-const _merriweather = Merriweather({ subsets: ["latin"], weight: ["400", "700", "900"] });
+const _cormorant = Cormorant_Garamond({ subsets: ["latin"], weight: ["400", "500", "600", "700"] });
+const _playfair = Playfair_Display({ subsets: ["latin"], weight: ["400", "700", "900"] });
 
 export const metadata: Metadata = {
   title: 'Grand Student Event 2025',
