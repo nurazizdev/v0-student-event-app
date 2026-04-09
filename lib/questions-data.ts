@@ -6,146 +6,146 @@ export interface Card {
 }
 
 export const questionsData: Card[] = [
-  // 1-BOSQICH (Blue)
+  // 1-BOSQICH (Blue) - Stage 1
   {
     bosqich: 1,
     number: 1,
-    bookName: "The Foundation of Knowledge",
+    bookName: "Besh bolali yigitcha",
     questions: [
-      "What sparked your interest in reading?",
-      "Which character resonated with you most?",
-      "What is the main theme you discovered?"
+      "Nega mahalladagi bolalar Orifni yomon ko'rishar edi?",
+      "Bolalar uyidagi qaroqchilarni aslida kim boshqarar edi?",
+      "Ombordagi mahsulotlarni Meyli baqqol o'g'irlaganini qanday bilib qolishdi?"
     ]
   },
   {
     bosqich: 1,
     number: 2,
-    bookName: "Paths of Wisdom",
+    bookName: "Tom soyerning sarguzashtlari",
     questions: [
-      "How did the narrative unfold?",
-      "What literary device impressed you?",
-      "What question did the book answer for you?"
+      "Tom va Geklberri Finn nima uchun yarim kechasi qabristonga borishadi?",
+      "Tom Soyer, Gek va Jim havo sharida birinchi bo'lib qayerda yerga qo'nishadi?",
+      "Tom Soyer Jimni nima sababdan o'z shaharlariga borib kelish uchun yuboradi?"
     ]
   },
   {
     bosqich: 1,
     number: 3,
-    bookName: "Tales of Enlightenment",
+    bookName: "Dunyoning ishlari",
     questions: [
-      "What was the turning point in the story?",
-      "How did your perspective change?",
-      "Which passage will you remember forever?"
+      "Asardagi urush nogironiman deydigan \"Pistachi\"ni muallif taniyman deydi, u aslida kim edi?",
+      "\"Xiyonat\" hikoyasidagi ikkinchi xiyonat haqida so'zlab bering",
+      "Yozuvchining otasi tirikchilik vajidan bo'sh vaqtlarida qanday hunar bilan shug'ullanar edi?"
     ]
   },
   {
     bosqich: 1,
     number: 4,
-    bookName: "Echoes of Truth",
+    bookName: "O'n besh yoshli kapitan",
     questions: [
-      "What conflict fascinated you most?",
-      "How would you describe the author's voice?",
-      "What lesson did you carry away?"
+      "Dik Sendning ism familiyasini kimlar qo'ygan va \"Send\" so'zining ma'nosi qanday?",
+      "Dik Send tropik o'rmonda Negoro ularni ta'qib qilib kelayotganini qanday sezib qoladi?",
+      "Negoro nega Samuel Verronni o'ldirgan joyga yana qaytib kelgan edi?"
     ]
   },
   {
     bosqich: 1,
     number: 5,
-    bookName: "Pillars of Understanding",
+    bookName: "Dunyoning ishlari",
     questions: [
-      "What world did the book create for you?",
-      "Which relationship touched your heart?",
-      "What would you say to the author?"
+      "Muallifning onasi vafot etganda ta'ziyaga kelgan tanishlari onasining necha yoshga kirgan ekanligini so'raganda, uning xayolidan qanday fikr o'tadi?",
+      "\"Iymon\" hikoyasida qaysi kasb egalarining o'z ishiga sadoqati haqida so'zlanadi?",
+      "\"Onamning jahli chiqqanini kamdan kam ko'rganman. Lekin bu gal juda qattiq achchiqlandi...\" Qaysi hikoya shunday boshlanadi va onaning nima uchun jahli chiqqan edi?"
     ]
   },
   {
     bosqich: 1,
     number: 6,
-    bookName: "Scrolls of Discovery",
+    bookName: "O'n besh yoshli kapitan",
     questions: [
-      "What surprised you in the narrative?",
-      "How does this book connect to your life?",
-      "What will you read next?"
+      "Kapitan Guk nima uchun Negoroni surishtirmasdan ishga olishga majbur bo'lgandi?",
+      "Dengizchilar nima uchun Amerika emas Afrikaga qarab suzib ketayotganlarini sezmay qolishadi?",
+      "Missis Ueldon va kichkina Jek Alvest qurg'onidan qanday ozod bo'lishdi?"
     ]
   },
   {
     bosqich: 1,
     number: 7,
-    bookName: "Archives of Inspiration",
+    bookName: "Bolaligim - Chingiz Aytmatov",
     questions: [
-      "What was the most powerful moment?",
-      "How will this book change your thinking?",
-      "Who must read this book?"
+      "Yozuvchiga Chingiz ismni kim qo'yganligini eslaydi?",
+      "Chingizni raisga kotib qilib olishganda u necha yoshda edi?",
+      "Yozuvchining Aleksandr Tvardovskiy bilan do'stligi qaysi asarining nashr etilishi sabab bo'lgan edi?"
     ]
   },
-  // 2-BOSQICH (Red)
+  // 2-BOSQICH (Red) - Stage 2
   {
     bosqich: 2,
     number: 1,
-    bookName: "Depths of Reflection",
+    bookName: "Bolaligimni qo'msab yig'lab yig'ladim",
     questions: [
-      "What deeper meaning did you uncover?",
-      "How does this work compare to others?",
-      "What wisdom will you share?"
+      "Nurgeldi tushida qururgan tuyadan qo'rqib uyg'onganda, nega onasi Annamurodni qarg'aydi?",
+      "Avaz bilan Nurgelni bug'doy o'g'risi deb gumon qilishganda, ular asli bo'g'doyni qayerdan olishgan edi, ularni o'g'ri deb kim chaqib bergan edi?",
+      "Sahrodagi Qoracha odam iti Olapardan qutulish uchun qanday tadbir ishlatadi?"
     ]
   },
   {
     bosqich: 2,
     number: 2,
-    bookName: "Crystalline Thoughts",
+    bookName: "Dunyo bo'ylab 80 kun",
     questions: [
-      "What metaphors stayed with you?",
-      "How was the pacing of the story?",
-      "What cultural insights did you gain?"
+      "Janob Foggning butun dunyoni 80 kun ichida aylanib chiqish haqidagi garoviga qaysi voqea sabab bo'ladi?",
+      "Malika Aidani nima sababdan qurbon qilishmoqchi edi?",
+      "Poyezdda o'tkazilayotgan duel nima sababdan o'tkazilmay qoldi?"
     ]
   },
   {
     bosqich: 2,
     number: 3,
-    bookName: "Temples of Ideas",
+    bookName: "Oliver Tvistning boshidan kechirganlari",
     questions: [
-      "What philosophical question emerged?",
-      "How did the ending resonate?",
-      "What tradition does this honor?"
+      "Mister Braunlou Oliverni birinchi marta qayerda uchratgan edi?",
+      "Daydi bola Oliverni olib borgan xaroba uydagi keksa juhud kichkina sandiqchasida nimalarni saqlar edi?",
+      "Asardagi Mister Bambl va missis Bamblarning taqdiri qanday yakunlandi?"
     ]
   },
   {
     bosqich: 2,
     number: 4,
-    bookName: "Chronicles of Vision",
+    bookName: "Dunyo bo'ylab 80 kun",
     questions: [
-      "What layers of meaning did you discover?",
-      "How was the prose crafted?",
-      "What does this teach about humanity?"
+      "Janob Foggning o'ziga xos xarakteri nima edi?",
+      "Paspartu Himdistonda qanday qoidani buzganligi uchun braxmanlar tomonidan katlaklanadi?",
+      "Paspartu asar oxirida Janob Fogga 80 kun emas necha kunda yer yuzini aylanib chiqishimiz mumkin edi deb aytadi?"
     ]
   },
   {
     bosqich: 2,
     number: 5,
-    bookName: "Monuments of Thought",
+    bookName: "Oliver Tvistning boshidan kechirganlari",
     questions: [
-      "What inner transformation occurred?",
-      "How did symbols enhance the story?",
-      "What legacy does this leave?"
+      "Oliverni birinchi qaysi kasbdagi odamga shogird qilib berishmoqchi bo'lishadi?",
+      "Oliver mister Braunloularnikidan nima sabab bilan chiqqan edi?",
+      "Keksa Fedjin qatl qilinishi oldidan Oliverga qog'ozlarni yashirgan joyini aytadi. Ular qanday qog'ozlar edi?"
     ]
   },
   {
     bosqich: 2,
     number: 6,
-    bookName: "Vaults of Memory",
+    bookName: "Kichik asarlar",
     questions: [
-      "What historical context enriched your reading?",
-      "How did the setting matter?",
-      "What bonds did you form with characters?"
+      "To'rtko'zning sarguzashtlari asarida qassob nima uchun \"To'rtko'zga suyaklarni bermang, menga uning tishlari kerak\" deb aytardi?",
+      "\"Oqbo'yin\" asarida Salom doktor Oqbo'yinni davolab berishga nima uchun rozi bo'ladi?",
+      "\"Zumrad ot\" asarida Qora ot poygada Zumrad otdam necha daqiqa kechikib keladi?"
     ]
   },
   {
     bosqich: 2,
     number: 7,
-    bookName: "Sanctums of Truth",
+    bookName: "Oliver Tvistning boshidan kechirganlari",
     questions: [
-      "What ultimate truth did this reveal?",
-      "How will this influence your future?",
-      "What is your final reflection?"
+      "Tobutsoz Saurberinikidan Oliver qaysi voqeadan keyin qochib ketadi?",
+      "Oliverning onasi o'limi oldidan doyalik qilgan keksa kampir umrining oxirida nozira Missis Korni xonimga qanday sirni aytadi?",
+      "Oliverga opasidek mehribonlik qilgan Miss Rozning aslida unga biror yaqinligi bor edimi?"
     ]
   }
 ];
