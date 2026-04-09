@@ -8,7 +8,7 @@ import { CardNumber } from '@/lib/questions-data';
 export default function Home() {
   const [currentCard, setCurrentCard] = useState<CardNumber | null>(null);
   const [selectedNumbers, setSelectedNumbers] = useState<Set<CardNumber>>(new Set());
-  const [eventName] = useState('Student Event Discovery');
+  const [eventName] = useState('🎓 Grand Student Event 2025');
 
   const handleCardClick = (num: CardNumber) => {
     setCurrentCard(num);

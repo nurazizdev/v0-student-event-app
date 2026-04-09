@@ -68,11 +68,6 @@ export const questionsData = {
     "What resource will you use after today?",
     "What was the energy level?",
     "Who should you follow up with?"
-  ],
-  15: [
-    "What's one action you'll take from this?",
-    "What made this event special?",
-    "What's your parting thought?"
   ]
 } as const;
 
