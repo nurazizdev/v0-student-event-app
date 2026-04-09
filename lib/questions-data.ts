@@ -1,74 +1,151 @@
-export const questionsData = {
-  1: [
-    "What is your favorite thing about this event?",
-    "Who did you meet that surprised you?",
-    "What was the most memorable moment so far?"
-  ],
-  2: [
-    "Which activity was the most fun?",
-    "What would you do differently next time?",
-    "Rate your experience on a scale of 1-10"
-  ],
-  3: [
-    "What skill did you learn today?",
-    "Who did you collaborate with?",
-    "What inspired you the most?"
-  ],
-  4: [
-    "Describe the energy of the event",
-    "What surprised you the most?",
-    "Would you attend again?"
-  ],
-  5: [
-    "What was your favorite snack?",
-    "Who made you laugh?",
-    "What's one thing you'll remember forever?"
-  ],
-  6: [
-    "What challenge did you overcome?",
-    "How did the event impact you?",
-    "What's your biggest takeaway?"
-  ],
-  7: [
-    "What connection did you make?",
-    "What was worth the wait?",
-    "How will you use what you learned?"
-  ],
-  8: [
-    "What was the best workshop?",
-    "Who did you have the best conversation with?",
-    "What should we do next year?"
-  ],
-  9: [
-    "What moment made you smile?",
-    "What was unexpectedly awesome?",
-    "Who inspired you most?"
-  ],
-  10: [
-    "What skill would you like to develop more?",
-    "What was the highlight?",
-    "Would you recommend this to friends?"
-  ],
-  11: [
-    "What challenge excited you?",
-    "What team moment was special?",
-    "What's one thing you want to remember?"
-  ],
-  12: [
-    "What made you feel included?",
-    "What activity should we repeat?",
-    "How will you stay connected?"
-  ],
-  13: [
-    "What was the most interesting idea you heard?",
-    "What collaboration surprised you?",
-    "What's your favorite memory?"
-  ],
-  14: [
-    "What resource will you use after today?",
-    "What was the energy level?",
-    "Who should you follow up with?"
-  ]
-} as const;
+export interface Card {
+  bosqich: 1 | 2;
+  number: 1 | 2 | 3 | 4 | 5 | 6 | 7;
+  bookName: string;
+  questions: [string, string, string];
+}
 
-export type CardNumber = keyof typeof questionsData;
+export const questionsData: Card[] = [
+  // 1-BOSQICH (Blue)
+  {
+    bosqich: 1,
+    number: 1,
+    bookName: "The Foundation of Knowledge",
+    questions: [
+      "What sparked your interest in reading?",
+      "Which character resonated with you most?",
+      "What is the main theme you discovered?"
+    ]
+  },
+  {
+    bosqich: 1,
+    number: 2,
+    bookName: "Paths of Wisdom",
+    questions: [
+      "How did the narrative unfold?",
+      "What literary device impressed you?",
+      "What question did the book answer for you?"
+    ]
+  },
+  {
+    bosqich: 1,
+    number: 3,
+    bookName: "Tales of Enlightenment",
+    questions: [
+      "What was the turning point in the story?",
+      "How did your perspective change?",
+      "Which passage will you remember forever?"
+    ]
+  },
+  {
+    bosqich: 1,
+    number: 4,
+    bookName: "Echoes of Truth",
+    questions: [
+      "What conflict fascinated you most?",
+      "How would you describe the author's voice?",
+      "What lesson did you carry away?"
+    ]
+  },
+  {
+    bosqich: 1,
+    number: 5,
+    bookName: "Pillars of Understanding",
+    questions: [
+      "What world did the book create for you?",
+      "Which relationship touched your heart?",
+      "What would you say to the author?"
+    ]
+  },
+  {
+    bosqich: 1,
+    number: 6,
+    bookName: "Scrolls of Discovery",
+    questions: [
+      "What surprised you in the narrative?",
+      "How does this book connect to your life?",
+      "What will you read next?"
+    ]
+  },
+  {
+    bosqich: 1,
+    number: 7,
+    bookName: "Archives of Inspiration",
+    questions: [
+      "What was the most powerful moment?",
+      "How will this book change your thinking?",
+      "Who must read this book?"
+    ]
+  },
+  // 2-BOSQICH (Red)
+  {
+    bosqich: 2,
+    number: 1,
+    bookName: "Depths of Reflection",
+    questions: [
+      "What deeper meaning did you uncover?",
+      "How does this work compare to others?",
+      "What wisdom will you share?"
+    ]
+  },
+  {
+    bosqich: 2,
+    number: 2,
+    bookName: "Crystalline Thoughts",
+    questions: [
+      "What metaphors stayed with you?",
+      "How was the pacing of the story?",
+      "What cultural insights did you gain?"
+    ]
+  },
+  {
+    bosqich: 2,
+    number: 3,
+    bookName: "Temples of Ideas",
+    questions: [
+      "What philosophical question emerged?",
+      "How did the ending resonate?",
+      "What tradition does this honor?"
+    ]
+  },
+  {
+    bosqich: 2,
+    number: 4,
+    bookName: "Chronicles of Vision",
+    questions: [
+      "What layers of meaning did you discover?",
+      "How was the prose crafted?",
+      "What does this teach about humanity?"
+    ]
+  },
+  {
+    bosqich: 2,
+    number: 5,
+    bookName: "Monuments of Thought",
+    questions: [
+      "What inner transformation occurred?",
+      "How did symbols enhance the story?",
+      "What legacy does this leave?"
+    ]
+  },
+  {
+    bosqich: 2,
+    number: 6,
+    bookName: "Vaults of Memory",
+    questions: [
+      "What historical context enriched your reading?",
+      "How did the setting matter?",
+      "What bonds did you form with characters?"
+    ]
+  },
+  {
+    bosqich: 2,
+    number: 7,
+    bookName: "Sanctums of Truth",
+    questions: [
+      "What ultimate truth did this reveal?",
+      "How will this influence your future?",
+      "What is your final reflection?"
+    ]
+  }
+];

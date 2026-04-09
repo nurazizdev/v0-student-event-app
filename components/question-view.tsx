@@ -1,98 +1,80 @@
 'use client';
 
-import { CardNumber, questionsData } from '@/lib/questions-data';
-import { useState } from 'react';
+import { questionsData } from '@/lib/questions-data';
 
 interface QuestionViewProps {
-  cardNumber: CardNumber;
+  bosqich: 1 | 2;
+  cardNumber: 1 | 2 | 3 | 4 | 5 | 6 | 7;
   onBack: () => void;
   onDone: () => void;
 }
 
-export function QuestionView({ cardNumber, onBack, onDone }: QuestionViewProps) {
-  const [currentQuestionIndex, setCurrentQuestionIndex] = useState(0);
-  const questions = questionsData[cardNumber];
-  const currentQuestion = questions[currentQuestionIndex];
-  const isLastQuestion = currentQuestionIndex === questions.length - 1;
-  const isFirstQuestion = currentQuestionIndex === 0;
+export function QuestionView({ bosqich, cardNumber, onBack, onDone }: QuestionViewProps) {
+  const card = questionsData.find((c) => c.bosqich === bosqich && c.number === cardNumber);
 
-  const handleNext = () => {
-    if (isLastQuestion) {
-      onDone();
-    } else {
-      setCurrentQuestionIndex(currentQuestionIndex + 1);
-    }
-  };
-
-  const handlePrevious = () => {
-    if (currentQuestionIndex > 0) {
-      setCurrentQuestionIndex(currentQuestionIndex - 1);
-    } else {
-      onBack();
-    }
-  };
+  if (!card) {
+    return (
+      <div className="min-h-screen w-full bg-gray-950 flex items-center justify-center">
+        <p className="text-amber-100 font-serif text-2xl">Card not found</p>
+      </div>
+    );
+  }
 
   return (
-    <div className="min-h-screen w-full bg-gray-950 flex flex-col p-6 sm:p-8">
+    <div className="min-h-screen w-full bg-gray-950 flex flex-col p-8">
       {/* Header with Back Button */}
-      <div className="mb-8 sm:mb-12">
+      <div className="mb-8">
         <button
-          onClick={handlePrevious}
+          onClick={onBack}
           className="text-amber-100 hover:text-amber-50 font-serif text-lg transition-colors flex items-center gap-2"
         >
-          ← Back
+          ← Back to Cards
         </button>
       </div>
 
       {/* Main Content */}
-      <div className="flex-1 flex flex-col items-center justify-center gap-8 sm:gap-12">
-        {/* Card Number Badge */}
+      <div className="flex-1 flex flex-col items-center justify-center gap-12">
+        {/* Book Name Badge */}
         <div className="text-center">
-          <div className="inline-block px-6 sm:px-8 py-3 sm:py-4 border-2 border-amber-600 bg-gray-900 rounded-sm">
-            <p className="text-amber-100 font-serif text-xl sm:text-2xl font-bold">
-              Card #{cardNumber}
+          <div className="inline-block px-8 py-4 border-4 border-amber-600 bg-gray-900 rounded-lg">
+            <p className="text-amber-50 font-serif text-3xl font-bold">
+              {card.bookName}
             </p>
           </div>
         </div>
 
-        {/* Question Display */}
-        <div className="text-center max-w-2xl sm:max-w-3xl">
-          <p className="text-3xl sm:text-5xl font-serif font-bold text-amber-100 leading-tight">
-            {currentQuestion}
-          </p>
-        </div>
-
-        {/* Question Progress Indicator */}
-        <div className="flex gap-2 sm:gap-3 mt-4 sm:mt-6">
-          {questions.map((_, index) => (
+        {/* All Three Questions Display */}
+        <div className="w-full max-w-4xl space-y-10">
+          {card.questions.map((question, index) => (
             <div
               key={index}
-              className={`h-2 sm:h-3 rounded-full transition-all ${
-                index === currentQuestionIndex
-                  ? 'w-6 sm:w-8 bg-amber-600'
-                  : index < currentQuestionIndex
-                  ? 'w-4 sm:w-6 bg-amber-800'
-                  : 'w-4 sm:w-6 bg-gray-700'
-              }`}
-            />
+              className="border-l-4 border-amber-600 pl-8 py-4"
+            >
+              <div className="flex items-start gap-4">
+                <div className="flex-shrink-0 w-10 h-10 rounded-full bg-amber-600 flex items-center justify-center">
+                  <p className="text-gray-900 font-serif font-bold text-lg">
+                    {index + 1}
+                  </p>
+                </div>
+                <p className="text-2xl font-serif font-bold text-amber-50 leading-tight pt-1">
+                  {question}
+                </p>
+              </div>
+            </div>
           ))}
         </div>
+
+        {/* Divider */}
+        <div className="w-32 h-1 bg-gradient-to-r from-transparent via-amber-600 to-transparent"></div>
       </div>
 
-      {/* Navigation Buttons */}
-      <div className="flex gap-4 sm:gap-6 justify-center mt-8 sm:mt-12">
+      {/* Done Button */}
+      <div className="flex gap-4 justify-center mt-8">
         <button
-          onClick={handlePrevious}
-          disabled={isFirstQuestion && true}
-          className="px-6 sm:px-8 py-3 sm:py-4 rounded-sm border-2 border-amber-600 text-amber-100 font-serif font-bold text-lg hover:bg-amber-950 transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
+          onClick={onDone}
+          className="px-12 py-4 rounded-lg bg-amber-600 hover:bg-amber-700 text-gray-900 font-serif font-bold text-xl transition-colors"
         >
-          ← Previous
-        </button>
-        <button
-          onClick={handleNext}
-          className="px-6 sm:px-8 py-3 sm:py-4 rounded-sm bg-amber-600 hover:bg-amber-700 text-gray-900 font-serif font-bold text-lg transition-colors"
-        >
-          {isLastQuestion ? '✓ Done' : 'Next →'}
+          ✓ Mark Complete
         </button>
       </div>
     </div>

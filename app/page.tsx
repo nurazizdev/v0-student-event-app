@@ -3,15 +3,20 @@
 import { useState } from 'react';
 import { HomeView } from '@/components/home-view';
 import { QuestionView } from '@/components/question-view';
-import { CardNumber } from '@/lib/questions-data';
+import { Card } from '@/lib/questions-data';
+
+interface CardKey {
+  bosqich: 1 | 2;
+  number: 1 | 2 | 3 | 4 | 5 | 6 | 7;
+}
 
 export default function Home() {
-  const [currentCard, setCurrentCard] = useState<CardNumber | null>(null);
-  const [selectedNumbers, setSelectedNumbers] = useState<Set<CardNumber>>(new Set());
-  const [eventName] = useState('🎓 Grand Student Event 2025');
+  const [currentCard, setCurrentCard] = useState<CardKey | null>(null);
+  const [selectedCards, setSelectedCards] = useState<Set<string>>(new Set());
+  const [eventName] = useState('Grand Student Event 2025');
 
-  const handleCardClick = (num: CardNumber) => {
-    setCurrentCard(num);
+  const handleCardClick = (bosqich: 1 | 2, number: 1 | 2 | 3 | 4 | 5 | 6 | 7) => {
+    setCurrentCard({ bosqich, number });
   };
 
   const handleBack = () => {
@@ -20,11 +25,12 @@ export default function Home() {
 
   const handleDone = () => {
     // Mark the card as selected
-    const newSelected = new Set(selectedNumbers);
     if (currentCard) {
-      newSelected.add(currentCard);
+      const key = `${currentCard.bosqich}-${currentCard.number}`;
+      const newSelected = new Set(selectedCards);
+      newSelected.add(key);
+      setSelectedCards(newSelected);
     }
-    setSelectedNumbers(newSelected);
     setCurrentCard(null);
   };
 
@@ -33,12 +39,13 @@ export default function Home() {
       {currentCard === null ? (
         <HomeView
           eventName={eventName}
-          selectedNumbers={selectedNumbers}
+          selectedCards={selectedCards}
           onCardClick={handleCardClick}
         />
       ) : (
         <QuestionView
-          cardNumber={currentCard}
+          bosqich={currentCard.bosqich}
+          cardNumber={currentCard.number}
           onBack={handleBack}
           onDone={handleDone}
         />
