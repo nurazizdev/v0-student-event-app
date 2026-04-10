@@ -3,7 +3,7 @@
 import { useState, useEffect } from 'react';
 import { HomeView } from '@/components/home-view';
 import { QuestionView } from '@/components/question-view';
-import { Card } from '@/lib/questions-data';
+
 
 interface CardKey {
   bosqich: 1 | 2;
@@ -34,15 +34,22 @@ export default function Home() {
     setCurrentCard(null);
   };
 
-  // Always scroll to top when opening a book
+  // Always scroll to top when opening or closing a book
   useEffect(() => {
-    if (currentCard) {
-      window.scrollTo({ top: 0, behavior: 'instant' });
-    }
+    const el = document.getElementById('snap-container');
+    if (el) el.scrollTop = 0;
   }, [currentCard]);
 
   return (
-    <main className="min-h-screen w-full bg-background" style={{ scrollSnapType: 'y mandatory', overflowY: 'scroll' }}>
+    <main
+      id="snap-container"
+      className="w-full h-full bg-background"
+      style={{
+        overflowY: 'scroll',
+        scrollSnapType: 'y mandatory',
+        scrollBehavior: 'smooth',
+      }}
+    >
       {currentCard === null ? (
         <HomeView
           eventName={eventName}
