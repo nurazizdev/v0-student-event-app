@@ -13,7 +13,7 @@ interface CardKey {
 export default function Home() {
   const [currentCard, setCurrentCard] = useState<CardKey | null>(null);
   const [selectedCards, setSelectedCards] = useState<Set<string>>(new Set());
-  const [eventName] = useState('Grand Student Event 2025');
+  const [eventName] = useState("Saxovat O'zbekiston J/X - Kitobxonlik tanlov");
 
   const handleCardClick = (bosqich: 1 | 2, number: 1 | 2 | 3 | 4 | 5 | 6 | 7) => {
     setCurrentCard({ bosqich, number });
