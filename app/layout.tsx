@@ -37,8 +37,8 @@ export default function RootLayout({
   children: React.ReactNode
 }>) {
   return (
-    <html lang="en" className="scroll-smooth" style={{ height: '100%', width: '100%', margin: 0, padding: 0, scrollSnapType: 'y mandatory', overflowY: 'scroll' }}>
-      <body className="font-sans antialiased" style={{ height: '100%', width: '100%', margin: 0, padding: 0 }}>
+    <html lang="en" style={{ scrollSnapType: 'y mandatory', overflowY: 'scroll' }}>
+      <body className="font-sans antialiased">
         {children}
         {process.env.NODE_ENV === 'production' && <Analytics />}
       </body>
