@@ -1,7 +1,7 @@
 'use client';
 
 import { motion, AnimatePresence } from 'framer-motion';
-import { useState } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import { questionsData } from '@/lib/questions-data';
 
 interface QuestionViewProps {
@@ -23,41 +23,221 @@ const pageEnter = {
   visible: { opacity: 1, y: 0, transition: { duration: 0.75, ease: [0.22, 1, 0.36, 1] } },
 };
 
-/** Illuminated manuscript number seal */
-function QuestionSeal({ index, isBlue }: { index: number; isBlue: boolean }) {
+/** Roman numerals for the pocket watch */
+const ROMAN_NUMERALS = ['XII', 'I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII', 'IX', 'X', 'XI'];
+
+/** Gothic Pocket Watch Countdown Timer */
+function GothicTimer({ 
+  isActive, 
+  isBlue,
+  questionIndex,
+}: { 
+  isActive: boolean; 
+  isBlue: boolean;
+  questionIndex: number;
+}) {
+  const [timeLeft, setTimeLeft] = useState(10);
+  const [isExpired, setIsExpired] = useState(false);
+  const timerRef = useRef<NodeJS.Timeout | null>(null);
+  const hasStartedRef = useRef(false);
+
   const accent = isBlue ? '#3b82f6' : '#ef4444';
-  const glow = isBlue ? 'rgba(59,130,246,0.4)' : 'rgba(239,68,68,0.4)';
+  const goldPrimary = '#c8960c';
+  const goldLight = '#e8c96a';
+
+  // Reset timer when question changes or becomes active
+  useEffect(() => {
+    if (isActive && !hasStartedRef.current) {
+      hasStartedRef.current = true;
+      setTimeLeft(10);
+      setIsExpired(false);
+
+      timerRef.current = setInterval(() => {
+        setTimeLeft((prev) => {
+          if (prev <= 1) {
+            if (timerRef.current) clearInterval(timerRef.current);
+            setIsExpired(true);
+            return 0;
+          }
+          return prev - 1;
+        });
+      }, 1000);
+    }
+
+    return () => {
+      if (timerRef.current) clearInterval(timerRef.current);
+    };
+  }, [isActive]);
+
+  // Reset when question index changes
+  useEffect(() => {
+    hasStartedRef.current = false;
+    setTimeLeft(10);
+    setIsExpired(false);
+    if (timerRef.current) clearInterval(timerRef.current);
+  }, [questionIndex]);
+
+  const progress = timeLeft / 10;
+  const circumference = 2 * Math.PI * 68; // radius 68
+  const strokeDashoffset = circumference * (1 - progress);
+
   return (
-    <div
+    <motion.div
       className="relative flex items-center justify-center flex-shrink-0"
       style={{
-        width: 'clamp(56px, 7vw, 90px)',
-        height: 'clamp(56px, 7vw, 90px)',
-        borderRadius: '50%',
-        background: `radial-gradient(circle at 35% 35%, rgba(255,255,255,0.12), rgba(0,0,0,0.6))`,
-        border: `2px solid ${accent}`,
-        boxShadow: `0 0 24px ${glow}, inset 0 0 12px rgba(0,0,0,0.5)`,
+        width: 'clamp(120px, 14vw, 180px)',
+        height: 'clamp(120px, 14vw, 180px)',
       }}
+      animate={isExpired ? { 
+        boxShadow: ['0 0 20px rgba(220,38,38,0.3)', '0 0 40px rgba(220,38,38,0.6)', '0 0 20px rgba(220,38,38,0.3)']
+      } : {}}
+      transition={isExpired ? { repeat: Infinity, duration: 1.5 } : {}}
     >
-      {/* Inner ring */}
+      {/* Outer ornate ring */}
+      <div
+        className="absolute inset-0 rounded-full"
+        style={{
+          background: `
+            radial-gradient(circle at 30% 30%, ${goldLight}22, transparent 50%),
+            linear-gradient(135deg, #2a2218 0%, #1a1510 50%, #0d0a08 100%)
+          `,
+          border: `3px solid ${goldPrimary}`,
+          boxShadow: `
+            0 0 30px rgba(200,150,12,0.25),
+            inset 0 0 20px rgba(0,0,0,0.8),
+            inset 2px 2px 4px rgba(255,255,255,0.05)
+          `,
+        }}
+      />
+
+      {/* Inner decorative ring */}
       <div
         className="absolute rounded-full"
         style={{
-          inset: '5px',
-          border: `1px solid ${accent}55`,
+          inset: '8px',
+          border: `1px solid ${goldPrimary}66`,
         }}
       />
-      <span
-        className="font-serif font-black relative z-10"
+
+      {/* Progress ring SVG */}
+      <svg
+        className="absolute"
         style={{
-          fontSize: 'clamp(1.6rem, 3.5vw, 3rem)',
-          color: '#f5e6c0',
-          textShadow: `0 0 14px ${glow}`,
+          width: '100%',
+          height: '100%',
+          transform: 'rotate(-90deg)',
+        }}
+        viewBox="0 0 160 160"
+      >
+        {/* Background track */}
+        <circle
+          cx="80"
+          cy="80"
+          r="68"
+          fill="none"
+          stroke={`${goldPrimary}22`}
+          strokeWidth="4"
+        />
+        {/* Progress arc */}
+        <motion.circle
+          cx="80"
+          cy="80"
+          r="68"
+          fill="none"
+          stroke={isExpired ? '#dc2626' : goldPrimary}
+          strokeWidth="4"
+          strokeLinecap="round"
+          strokeDasharray={circumference}
+          initial={{ strokeDashoffset: 0 }}
+          animate={{ strokeDashoffset }}
+          transition={{ duration: 0.3, ease: 'linear' }}
+          style={{
+            filter: isExpired ? 'drop-shadow(0 0 8px #dc2626)' : `drop-shadow(0 0 4px ${goldPrimary})`,
+          }}
+        />
+      </svg>
+
+      {/* Roman numeral markers */}
+      {ROMAN_NUMERALS.map((numeral, i) => {
+        const angle = (i * 30 - 90) * (Math.PI / 180);
+        const radius = 52;
+        const x = 50 + radius * Math.cos(angle) * 0.65;
+        const y = 50 + radius * Math.sin(angle) * 0.65;
+        return (
+          <span
+            key={i}
+            className="absolute font-serif"
+            style={{
+              left: `${x}%`,
+              top: `${y}%`,
+              transform: 'translate(-50%, -50%)',
+              fontSize: 'clamp(0.4rem, 0.8vw, 0.6rem)',
+              color: i === 0 ? goldLight : `${goldPrimary}88`,
+              fontWeight: i === 0 ? 700 : 400,
+            }}
+          >
+            {numeral}
+          </span>
+        );
+      })}
+
+      {/* Center time display */}
+      <div className="relative z-10 flex flex-col items-center">
+        <motion.span
+          className="font-serif font-black"
+          style={{
+            fontSize: 'clamp(2rem, 4vw, 3.5rem)',
+            color: isExpired ? '#ef4444' : goldLight,
+            textShadow: isExpired 
+              ? '0 0 20px rgba(239,68,68,0.8)' 
+              : `0 0 16px rgba(200,150,12,0.6)`,
+            lineHeight: 1,
+          }}
+          animate={isExpired ? { scale: [1, 1.05, 1] } : {}}
+          transition={isExpired ? { repeat: Infinity, duration: 0.8 } : {}}
+        >
+          {timeLeft}
+        </motion.span>
+        <span
+          className="font-serif uppercase tracking-widest"
+          style={{
+            fontSize: 'clamp(0.4rem, 0.7vw, 0.55rem)',
+            color: isExpired ? '#ef444488' : `${goldPrimary}aa`,
+            letterSpacing: '0.15em',
+          }}
+        >
+          {isExpired ? "Vaqt tugadi" : "soniya"}
+        </span>
+      </div>
+
+      {/* Ornate top crown/loop */}
+      <div
+        className="absolute"
+        style={{
+          top: '-8px',
+          left: '50%',
+          transform: 'translateX(-50%)',
+          width: '20px',
+          height: '14px',
+          background: `linear-gradient(to bottom, ${goldLight}, ${goldPrimary})`,
+          borderRadius: '10px 10px 4px 4px',
+          boxShadow: `0 2px 6px rgba(0,0,0,0.5)`,
         }}
       >
-        {index + 1}
-      </span>
-    </div>
+        <div
+          className="absolute"
+          style={{
+            top: '3px',
+            left: '50%',
+            transform: 'translateX(-50%)',
+            width: '10px',
+            height: '6px',
+            background: '#1a1510',
+            borderRadius: '5px 5px 2px 2px',
+          }}
+        />
+      </div>
+    </motion.div>
   );
 }
 
@@ -151,7 +331,38 @@ function WaxSeal({
 export function QuestionView({ bosqich, cardNumber, onBack, onDone }: QuestionViewProps) {
   const card = questionsData.find((c) => c.bosqich === bosqich && c.number === cardNumber);
   const [selectedAnswers, setSelectedAnswers] = useState<number[]>([]);
+  const [activeQuestionIndex, setActiveQuestionIndex] = useState<number>(-1);
   const isBlue = bosqich === 1;
+  const sectionRefs = useRef<(HTMLElement | null)[]>([]);
+
+  // Track which question is currently in view using IntersectionObserver
+  useEffect(() => {
+    if (!card) return;
+
+    const observers: IntersectionObserver[] = [];
+
+    sectionRefs.current.forEach((section, index) => {
+      if (!section) return;
+
+      const observer = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting && entry.intersectionRatio > 0.5) {
+              setActiveQuestionIndex(index);
+            }
+          });
+        },
+        { threshold: 0.5 }
+      );
+
+      observer.observe(section);
+      observers.push(observer);
+    });
+
+    return () => {
+      observers.forEach((obs) => obs.disconnect());
+    };
+  }, [card]);
 
   if (!card) {
     return (
@@ -205,7 +416,7 @@ export function QuestionView({ bosqich, cardNumber, onBack, onDone }: QuestionVi
             <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
               <path d="M13 4L7 10L13 16" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
             </svg>
-            Orqaga qaytish
+            Yopish
           </motion.button>
         </div>
 
@@ -281,6 +492,7 @@ export function QuestionView({ bosqich, cardNumber, onBack, onDone }: QuestionVi
       {card.questions.map((question, qIndex) => (
         <section
           key={qIndex}
+          ref={(el) => { sectionRefs.current[qIndex] = el; }}
           className="relative z-10 w-full h-screen flex flex-col items-center justify-center overflow-hidden px-8"
           style={SECTION_STYLE}
         >
@@ -292,9 +504,13 @@ export function QuestionView({ bosqich, cardNumber, onBack, onDone }: QuestionVi
             whileInView="visible"
             viewport={{ once: true }}
           >
-            {/* Question seal + text */}
+            {/* Gothic Timer + Question text */}
             <div className="flex flex-col items-center gap-8">
-              <QuestionSeal index={qIndex} isBlue={isBlue} />
+              <GothicTimer 
+                isActive={activeQuestionIndex === qIndex} 
+                isBlue={isBlue} 
+                questionIndex={qIndex}
+              />
 
               {/* Illuminated manuscript frame */}
               <div
