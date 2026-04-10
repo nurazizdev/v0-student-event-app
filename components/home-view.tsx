@@ -71,56 +71,79 @@ export function HomeView({ eventName, selectedCards, onCardClick }: HomeViewProp
         className="relative z-10 w-full h-screen flex flex-col items-center justify-center p-8 overflow-hidden"
         style={{ scrollSnapAlign: 'start', scrollSnapStop: 'always' }}
       >
-        <div className="flex flex-col items-center justify-center h-full w-full gap-16">
-          {/* Section title */}
-          <div className="text-center">
-            <h2 className="text-7xl font-serif font-black text-amber-600 tracking-widest drop-shadow-lg" style={{ letterSpacing: '0.1em' }}>
-              I • BOSQICH
-            </h2>
+          {/* 1-BOSQICH Shelf (Navy Blue Leather) */}
+          <div className="w-full">
+            {/* Ornate wrought-iron divider */}
+            <div className="flex items-center justify-center gap-4 mb-16">
+              <div className="flex-1 h-px bg-gradient-to-r from-transparent via-amber-700 to-transparent"></div>
+              <svg className="w-12 h-12 text-amber-700 flex-shrink-0" fill="currentColor" viewBox="0 0 24 24">
+                <path d="M12 2c5.33 4.55 8 8.48 8 11.8 0 4.98-2.67 7.2-8 7.2s-8-2.22-8-7.2c0-3.32 2.67-7.25 8-11.8z" />
+              </svg>
+              <div className="flex-1 h-px bg-gradient-to-l from-transparent via-amber-700 to-transparent"></div>
+            </div>
+
+            <div className="text-center mb-16">
+              <h2 className="text-7xl font-serif font-black text-amber-600 tracking-widest drop-shadow-lg" style={{ letterSpacing: '0.1em' }}>
+                I • BOSQICH
+              </h2>
+            </div>
+
+            {/* Wooden shelf effect */}
+            <div className="relative">
+              <div className="absolute inset-x-0 bottom-0 h-4 bg-gradient-to-b from-amber-900 to-amber-950 rounded-sm"></div>
+              <div className="flex gap-8 justify-center px-8 pb-6">
+                {[1, 2, 3, 4, 5, 6, 7].map((num) => (
+                  <BookSpineCard
+                    key={`1-${num}`}
+                    bosqich={1}
+                    number={num as 1 | 2 | 3 | 4 | 5 | 6 | 7}
+                    isSelected={selectedCards.has(`1-${num}`)}
+                    onClick={() => onCardClick(1, num as 1 | 2 | 3 | 4 | 5 | 6 | 7)}
+                  />
+                ))}
+              </div>
+            </div>
           </div>
 
-          {/* Blue books grid */}
-          <div className="flex gap-8 justify-center px-8 flex-wrap">
-            {[1, 2, 3, 4, 5, 6, 7].map((num) => (
-              <BookSpineCard
-                key={`1-${num}`}
-                bosqich={1}
-                number={num as 1 | 2 | 3 | 4 | 5 | 6 | 7}
-                isSelected={selectedCards.has(`1-${num}`)}
-                onClick={() => onCardClick(1, num as 1 | 2 | 3 | 4 | 5 | 6 | 7)}
-              />
-            ))}
+          {/* Ornate wrought-iron divider between sections */}
+          <div className="w-full flex items-center justify-center gap-6 py-12">
+            <div className="flex-1 h-1 bg-gradient-to-r from-transparent via-amber-700 to-transparent"></div>
+            <svg className="w-16 h-16 text-amber-700 flex-shrink-0" fill="currentColor" viewBox="0 0 24 24">
+              <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8z" />
+            </svg>
+            <div className="flex-1 h-1 bg-gradient-to-l from-transparent via-amber-700 to-transparent"></div>
+          </div>
+
+          {/* 2-BOSQICH Shelf (Deep Red/Burgundy Leather) */}
+          <div className="w-full">
+            <div className="text-center mb-16">
+              <h2 className="text-7xl font-serif font-black text-amber-600 tracking-widest drop-shadow-lg" style={{ letterSpacing: '0.1em' }}>
+                II • BOSQICH
+              </h2>
+            </div>
+
+            {/* Wooden shelf effect */}
+            <div className="relative">
+              <div className="absolute inset-x-0 bottom-0 h-4 bg-gradient-to-b from-amber-900 to-amber-950 rounded-sm"></div>
+              <div className="flex gap-8 justify-center px-8 pb-6">
+                {[1, 2, 3, 4, 5, 6, 7].map((num) => (
+                  <BookSpineCard
+                    key={`2-${num}`}
+                    bosqich={2}
+                    number={num as 1 | 2 | 3 | 4 | 5 | 6 | 7}
+                    isSelected={selectedCards.has(`2-${num}`)}
+                    onClick={() => onCardClick(2, num as 1 | 2 | 3 | 4 | 5 | 6 | 7)}
+                  />
+                ))}
+              </div>
+            </div>
           </div>
         </div>
-      </section>
 
-      {/* SECTION 3: Red Books (2-BOSQICH) */}
-      <section
-        className="relative z-10 w-full h-screen flex flex-col items-center justify-center p-8 overflow-hidden"
-        style={{ scrollSnapAlign: 'start', scrollSnapStop: 'always' }}
-      >
-        <div className="flex flex-col items-center justify-center h-full w-full gap-16">
-          {/* Section title */}
-          <div className="text-center">
-            <h2 className="text-7xl font-serif font-black text-amber-600 tracking-widest drop-shadow-lg" style={{ letterSpacing: '0.1em' }}>
-              II • BOSQICH
-            </h2>
-          </div>
-
-          {/* Red books grid */}
-          <div className="flex gap-8 justify-center px-8 flex-wrap">
-            {[1, 2, 3, 4, 5, 6, 7].map((num) => (
-              <BookSpineCard
-                key={`2-${num}`}
-                bosqich={2}
-                number={num as 1 | 2 | 3 | 4 | 5 | 6 | 7}
-                isSelected={selectedCards.has(`2-${num}`)}
-                onClick={() => onCardClick(2, num as 1 | 2 | 3 | 4 | 5 | 6 | 7)}
-              />
-            ))}
-          </div>
+        {/* Footer */}
+        <div className="text-center pt-12">
         </div>
-      </section>
+      </div>
     </div>
   );
 }

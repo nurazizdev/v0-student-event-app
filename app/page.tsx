@@ -42,7 +42,7 @@ export default function Home() {
   }, [currentCard]);
 
   return (
-    <main className="min-h-screen w-full bg-background" style={{ scrollSnapType: 'y mandatory', overflowY: 'scroll' }}>
+    <main className="w-full h-full bg-background" style={{ display: 'flex', flexDirection: 'column' }}>
       {currentCard === null ? (
         <HomeView
           eventName={eventName}
