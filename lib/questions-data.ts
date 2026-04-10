@@ -10,142 +10,142 @@ export const questionsData: Card[] = [
   {
     bosqich: 1,
     number: 1,
-    bookName: "Besh bolali yigitcha",
+    bookName: "Navoiy romani",
     questions: [
-      "Nega mahalladagi bolalar Orifni yomon ko'rishar edi?",
-      "Bolalar uyidagi qaroqchilarni aslida kim boshqarar edi?",
-      "Ombordagi mahsulotlarni Meyli baqqol o'g'irlaganini qanday bilib qolishdi?"
+      "Asar boshida To'g'onbek Hirotga ilk kelgan kunlari yo'qchilikdan ancha qiynaladi, hatto qarzga narsalar oladi. Sotishga arziydigan narsalarini sotib ishlatadi. Ammo bitta qimmatbaho narsasini ochdan o'lsa ham sotmasdi. U nima edi?",
+      "Husayn Bayqaro nima uchun Navoiyni Astrobodga hokim qilib jo'natadi?",
+      "Husayn Bayqaroning nabirasi Mo'minmirzo nima sababdan zindonga tashlangan edi?"
     ]
   },
   {
     bosqich: 1,
     number: 2,
-    bookName: "Tom soyerning sarguzashtlari",
+    bookName: "Otamdan qolgan dalalar",
     questions: [
-      "Tom va Geklberri Finn nima uchun yarim kechasi qabristonga borishadi?",
-      "Tom Soyer, Gek va Jim havo sharida birinchi bo'lib qayerda yerga qo'nishadi?",
-      "Tom Soyer Jimni nima sababdan o'z shaharlariga borib kelish uchun yuboradi?"
+      "Jaloliddin Ketmonni oq podshoning askarlari qo'lga olib ketayotganda, u qanday qilib qochib qutiladi, unga kim yordam beradi?",
+      "Asarda \"Tulki qiziga to'y berdi\" degan ibora ishlatilgan, uning ma'nosini izohlab bera olasizmi?",
+      "Dehqonqul qamoqxonadan turib kimga xat yozadi?"
     ]
   },
   {
     bosqich: 1,
     number: 3,
-    bookName: "Dunyoning ishlari",
+    bookName: "Humoyun va Akbar",
     questions: [
-      "Asardagi urush nogironiman deydigan \"Pistachi\"ni muallif taniyman deydi, u aslida kim edi?",
-      "\"Xiyonat\" hikoyasidagi ikkinchi xiyonat haqida so'zlab bering",
-      "Yozuvchining otasi tirikchilik vajidan bo'sh vaqtlarida qanday hunar bilan shug'ullanar edi?"
+      "Hamida asar boshida shohona Navro'z sayliga qatnashadi, lekin nima sababdan kema sayliga chiqishni xohlamaydi?",
+      "Akbarshoh Sekri tepaligida ulkan gumbazli E'tiqod uyi deb nomlangan bino qurdirgan. Bu bino nima sababdan juda ko'p majorolarga sabab bo'ladi?",
+      "Asar so'nggida Shoh Akbar va shahzoda Salim o'rtasidagi boshlanayotgan urush to'xtatilishiga nima sabab bo'ladi?"
     ]
   },
   {
     bosqich: 1,
     number: 4,
-    bookName: "O'n besh yoshli kapitan",
+    bookName: "Yulduzli tunlar",
     questions: [
-      "Dik Sendning ism familiyasini kimlar qo'ygan va \"Send\" so'zining ma'nosi qanday?",
-      "Dik Send tropik o'rmonda Negoro ularni ta'qib qilib kelayotganini qanday sezib qoladi?",
-      "Negoro nega Samuel Verronni o'ldirgan joyga yana qaytib kelgan edi?"
+      "Otasining o'limidan so'ng Andijon qal'asiga kelayotgan Boburni kim ortga qaytaradi va nima uchun?",
+      "Bobur mirzo mag'lubiyatga uchrab Dahkat tog'larida yurganda bir cho'pon yigitni uchratadi, u kimni izlab yurgan edi va nima uchun?",
+      "Bobur mirzo Hindistonni bosib olgandan so'ng guvohi bo'lgan qaysi fojiali hodisa unga qattiq ta'sir qiladi, shuning uchun g'alaba ham unga tatimaydi?"
     ]
   },
   {
     bosqich: 1,
     number: 5,
-    bookName: "Dunyoning ishlari",
+    bookName: "Adabiyot muallimi",
     questions: [
-      "Muallifning onasi vafot etganda ta'ziyaga kelgan tanishlari onasining necha yoshga kirgan ekanligini so'raganda, uning xayolidan qanday fikr o'tadi?",
-      "\"Iymon\" hikoyasida qaysi kasb egalarining o'z ishiga sadoqati haqida so'zlanadi?",
-      "\"Onamning jahli chiqqanini kamdan kam ko'rganman. Lekin bu gal juda qattiq achchiqlandi...\" Qaysi hikoya shunday boshlanadi va onaning nima uchun jahli chiqqan edi?"
+      "\"Dumli odamlar\" hikoyasida adib mehmonga dumli odamning surati deb berib yuborgan fotolentalarda kimning tasviri bor edi?",
+      "\"Ayb kimda?\" hikoyasida Hamdamdan Hamroyev qaysi so'zlarning ruschasini so'raydi?",
+      "\"Ming bir jon\" hikoyasida Mastura Aliyeva necha yildan beri betob bo'lib yotgan edi?"
     ]
   },
   {
     bosqich: 1,
     number: 6,
-    bookName: "O'n besh yoshli kapitan",
+    bookName: "Alvido Gulsari",
     questions: [
-      "Kapitan Guk nima uchun Negoroni surishtirmasdan ishga olishga majbur bo'lgandi?",
-      "Dengizchilar nima uchun Amerika emas Afrikaga qarab suzib ketayotganlarini sezmay qolishadi?",
-      "Missis Ueldon va kichkina Jek Alvest qurg'onidan qanday ozod bo'lishdi?"
+      "Asar boshida Tanaboy nega dam olmasdan kech bo'lsa ham qishloqqa qarab yo'lga chiqadi?",
+      "Tanaboyni odamlar hatto o'z akasini ayamagan mehrsiz odam deyishardi. U akasiga qanday yomonlik qilgan edi?",
+      "Tanaboyni partiya safidan o'chirishayotganda, kim uni himoya qilib gapiradi?"
     ]
   },
   {
     bosqich: 1,
     number: 7,
-    bookName: "Bolaligim - Chingiz Aytmatov",
+    bookName: "Yuz yil sarson sargardonlikda",
     questions: [
-      "Yozuvchiga Chingiz ismni kim qo'yganligini eslaydi?",
-      "Chingizni raisga kotib qilib olishganda u necha yoshda edi?",
-      "Yozuvchining Aleksandr Tvardovskiy bilan do'stligi qaysi asarining nashr etilishi sabab bo'lgan edi?"
+      "Asar boshida Nuriddinga London shahridagi tanishi qo'ng'iroq qiladi va qanday xushxabarni birinchi bo'lib yetkazadi?",
+      "Nuriddin tutqinlikdan qanday qochib qutuladi?",
+      "Nuriddinning otasi Mirobid olamdan o'tayotganda Abdurahmon amakisi yig'lab bir sirni ochadi va kechirim so'raydi. U qanday sir edi?"
     ]
   },
   // 2-BOSQICH (Red) - Stage 2
   {
     bosqich: 2,
     number: 1,
-    bookName: "Bolaligimni qo'msab yig'lab yig'ladim",
+    bookName: "O'zbek bobo",
     questions: [
-      "Nurgeldi tushida qururgan tuyadan qo'rqib uyg'onganda, nega onasi Annamurodni qarg'aydi?",
-      "Avaz bilan Nurgelni bug'doy o'g'risi deb gumon qilishganda, ular asli bo'g'doyni qayerdan olishgan edi, ularni o'g'ri deb kim chaqib bergan edi?",
-      "Sahrodagi Qoracha odam iti Olapardan qutulish uchun qanday tadbir ishlatadi?"
+      "Asarning boshida qaysi hadis epigraf sifatida berilgan?",
+      "Qismatboy hokimdan Polvon boboning bog'ini ta'mirlash uchun yordam so'raydi. Lekin nima uchun fikridan qaytadi?",
+      "Polvonboboning Qismatboyning yuziga tushirgan shapalogi unga qanday ta'sir qiladi?"
     ]
   },
   {
     bosqich: 2,
     number: 2,
-    bookName: "Dunyo bo'ylab 80 kun",
+    bookName: "Og'abiy",
     questions: [
-      "Janob Foggning butun dunyoni 80 kun ichida aylanib chiqish haqidagi garoviga qaysi voqea sabab bo'ladi?",
-      "Malika Aidani nima sababdan qurbon qilishmoqchi edi?",
-      "Poyezdda o'tkazilayotgan duel nima sababdan o'tkazilmay qoldi?"
+      "Qaraqalpoqlarda ayollar birinchi farzandini qanday atashardi?",
+      "Tog'abergan sayis 3-4 kun To'lasinbiyni ularning ovulida aylanib kuzatadi, nima uchun uni tanib qolishmaydi?",
+      "Tutqunlikdan qutulib kelgan Bektemir nega yana qadrdon ovulini tashlab chiqib ketishga majbur bo'ladi?"
     ]
   },
   {
     bosqich: 2,
     number: 3,
-    bookName: "Oliver Tvistning boshidan kechirganlari",
+    bookName: "Momaqaymoq",
     questions: [
-      "Mister Braunlou Oliverni birinchi marta qayerda uchratgan edi?",
-      "Daydi bola Oliverni olib borgan xaroba uydagi keksa juhud kichkina sandiqchasida nimalarni saqlar edi?",
-      "Asardagi Mister Bambl va missis Bamblarning taqdiri qanday yakunlandi?"
+      "Leo Aufman yasagan \"Baxt mashinasi\"ning xatosi nimada edi, u mashina yonib ketganda haqiqiy baxt qayerda ekanligini anglaydi?",
+      "Charli va Duglas Polkovnik Freliy bilan suhbatlashgach, uni nima deb atashadi?",
+      "Asardagi mester Jonas qanday ish bilan shug'ullanar edi?"
     ]
   },
   {
     bosqich: 2,
     number: 4,
-    bookName: "Dunyo bo'ylab 80 kun",
+    bookName: "Sohilsiz dengiz",
     questions: [
-      "Janob Foggning o'ziga xos xarakteri nima edi?",
-      "Paspartu Himdistonda qanday qoidani buzganligi uchun braxmanlar tomonidan katlaklanadi?",
-      "Paspartu asar oxirida Janob Fogga 80 kun emas necha kunda yer yuzini aylanib chiqishimiz mumkin edi deb aytadi?"
+      "Shayx Ismoil Buxorodan Boykandga boradilar va u yerda kimni uchratadilar?",
+      "Imom Al Buxoriy Makkai Mukarramaga birinchi marta kelganlarida necha yosh edilar?",
+      "Asarda qaysi shaharda eng ko'p, ammo sifati Madinai Munavvaragidan ko'ra pastroq xurmo yetishtiriladi deb aytiladi?"
     ]
   },
   {
     bosqich: 2,
     number: 5,
-    bookName: "Oliver Tvistning boshidan kechirganlari",
+    bookName: "Imom Moturudiy",
     questions: [
-      "Oliverni birinchi qaysi kasbdagi odamga shogird qilib berishmoqchi bo'lishadi?",
-      "Oliver mister Braunloularnikidan nima sabab bilan chiqqan edi?",
-      "Keksa Fedjin qatl qilinishi oldidan Oliverga qog'ozlarni yashirgan joyini aytadi. Ular qanday qog'ozlar edi?"
+      "Samarqand qozisi Idris Shomiy aslida kim edi?",
+      "Imom Moturudiydan bir shogirdi har bir gapda In shaa Alloh kalimasini qo'shib aytmoq lozim ekan, demak iymon kalimasini aytganda ham In shaa Alloh deyish kerakmi? deb so'raganda, hazrat unga qanday javob beradilar?",
+      "Hazrat imom Moturudiy dafn etilayotganda Vosiq La'liy nega hadeb osmonga qarardi, u qanday voqea yuz berishidan xavotir olayotgandi? Bu voqea yuz berdimi?"
     ]
   },
   {
     bosqich: 2,
     number: 6,
-    bookName: "Kichik asarlar",
+    bookName: "Ovul oralagan bo'ri",
     questions: [
-      "To'rtko'zning sarguzashtlari asarida qassob nima uchun \"To'rtko'zga suyaklarni bermang, menga uning tishlari kerak\" deb aytardi?",
-      "\"Oqbo'yin\" asarida Salom doktor Oqbo'yinni davolab berishga nima uchun rozi bo'ladi?",
-      "\"Zumrad ot\" asarida Qora ot poygada Zumrad otdam necha daqiqa kechikib keladi?"
+      "Nima uchun arloni bo'ri Cho'ngkalla jufti Oqyolni aniq tirik deb o'ylaydi?",
+      "Oqyol jarlikka tushib ketib chiqa olmay qolganda Cho'ngkalla qanday tadbir qilib uni olib chiqadi?",
+      "Nima uchun Salom mergan bo'rining terisini shilishga qarshi turadi?"
     ]
   },
   {
     bosqich: 2,
     number: 7,
-    bookName: "Oliver Tvistning boshidan kechirganlari",
+    bookName: "Sulton Jaloliddin Manguberdi",
     questions: [
-      "Tobutsoz Saurberinikidan Oliver qaysi voqeadan keyin qochib ketadi?",
-      "Oliverning onasi o'limi oldidan doyalik qilgan keksa kampir umrining oxirida nozira Missis Korni xonimga qanday sirni aytadi?",
-      "Oliverga opasidek mehribonlik qilgan Miss Rozning aslida unga biror yaqinligi bor edimi?"
+      "Malika Turkon nima uchun kelini Oychechanni va nabirasi Jaloliddinni yoqtirmas edi?",
+      "Sulton Alouddin Muhammad saroyidagi qator saflanib tillarang nag'oralarda navba chaladigan odamlar, aslida kimlar edi?",
+      "Alp Bug'axon Jaloliddindan nima maqsadda Shamsuddin Eltutmishning elchisini kuzatib birga borish uchun izn so'ragan edi?"
     ]
   }
 ];
