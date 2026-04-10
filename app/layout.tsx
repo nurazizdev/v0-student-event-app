@@ -9,7 +9,7 @@ const _cormorant = Cormorant_Garamond({ subsets: ["latin"], weight: ["400", "500
 const _playfair = Playfair_Display({ subsets: ["latin"], weight: ["400", "700", "900"] });
 
 export const metadata: Metadata = {
-  title: "Saxovat O'zbekiston J/X - Kitobxonlik tanlov",
+  title: "Kitobxonlik tanlovi",
   description: "Kitob o'qigan el - jaholatni yengadi!",
   generator: 'v0.app',
   icons: {

@@ -11,14 +11,14 @@ interface HomeViewProps {
 export function HomeView({ eventName, selectedCards, onCardClick }: HomeViewProps) {
   return (
     <div
-      className="min-h-screen w-full flex flex-col p-8"
+      className="w-full flex flex-col"
       style={{
         background: `linear-gradient(135deg, #1a1410 0%, #2d2620 50%, #1a1410 100%)`,
         backgroundAttachment: 'fixed',
       }}
     >
       {/* Parchment texture overlay */}
-      <div className="fixed inset-0 pointer-events-none opacity-5" style={{
+      <div className="fixed inset-0 pointer-events-none opacity-5 z-0" style={{
         backgroundImage: `repeating-linear-gradient(
           90deg,
           transparent,
@@ -28,12 +28,14 @@ export function HomeView({ eventName, selectedCards, onCardClick }: HomeViewProp
         )`,
       }}></div>
 
-      {/* Content container */}
-      <div className="relative z-10 flex flex-col h-full">
-        {/* Header Section */}
-        <div className="text-center pb-20 pt-8">
-          {/* Ornate Quill & Inkwell Icon - Larger */}
-          <div className="flex items-center justify-center gap-6 mb-10">
+      {/* SECTION 1: Hero Title Only */}
+      <section
+        className="relative z-10 w-full h-screen flex flex-col items-center justify-center p-8 overflow-hidden"
+        style={{ scrollSnapAlign: 'start', scrollSnapStop: 'always' }}
+      >
+        <div className="flex flex-col items-center justify-center gap-8">
+          {/* Ornate Quill & Inkwell Icon */}
+          <div className="flex items-center justify-center gap-6">
             <svg
               className="w-24 h-24 text-amber-600"
               viewBox="0 0 24 24"
@@ -44,13 +46,13 @@ export function HomeView({ eventName, selectedCards, onCardClick }: HomeViewProp
             <div className="w-20 h-20 border-4 border-amber-600 rounded-full shadow-xl"></div>
           </div>
 
-          {/* Main Title - Cinematic sizing */}
-          <h1 className="text-9xl font-serif font-black text-amber-50 tracking-widest mb-6 leading-tight drop-shadow-lg" style={{ letterSpacing: '0.15em' }}>
+          {/* Main Title */}
+          <h1 className="text-9xl font-serif font-black text-amber-50 tracking-widest leading-tight drop-shadow-lg text-center" style={{ letterSpacing: '0.15em' }}>
             {eventName}
           </h1>
 
-          {/* Ornate wrought-iron style divider */}
-          <div className="flex items-center justify-center gap-6 mb-4">
+          {/* Divider */}
+          <div className="flex items-center justify-center gap-6">
             <div className="w-24 h-1 bg-gradient-to-r from-transparent via-amber-600 to-amber-600"></div>
             <svg className="w-8 h-8 text-amber-600" fill="currentColor" viewBox="0 0 24 24">
               <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z" />
@@ -58,14 +60,17 @@ export function HomeView({ eventName, selectedCards, onCardClick }: HomeViewProp
             <div className="w-24 h-1 bg-gradient-to-l from-transparent via-amber-600 to-amber-600"></div>
           </div>
 
-          <p className="text-3xl font-serif font-light text-amber-200 tracking-widest italic mb-2">
-            A Celebration of Literary Knowledge
+          <p className="text-3xl font-serif font-light text-amber-200 tracking-widest italic">
+            "Kitob o'qigan el - jaholatni yengadi!"
           </p>
-          <p className="text-lg text-amber-300 tracking-widest opacity-80">Select a Volume to Read</p>
         </div>
+      </section>
 
-        {/* Bookshelf Container */}
-        <div className="flex-1 flex flex-col items-center justify-center gap-24">
+      {/* SECTION 2: Blue Books (1-BOSQICH) */}
+      <section
+        className="relative z-10 w-full h-screen flex flex-col items-center justify-center p-8 overflow-hidden"
+        style={{ scrollSnapAlign: 'start', scrollSnapStop: 'always' }}
+      >
           {/* 1-BOSQICH Shelf (Navy Blue Leather) */}
           <div className="w-full">
             {/* Ornate wrought-iron divider */}
@@ -81,7 +86,6 @@ export function HomeView({ eventName, selectedCards, onCardClick }: HomeViewProp
               <h2 className="text-7xl font-serif font-black text-amber-600 tracking-widest drop-shadow-lg" style={{ letterSpacing: '0.1em' }}>
                 I • BOSQICH
               </h2>
-              <p className="text-amber-300 text-2xl mt-4 font-light tracking-wider">Foundation of Knowledge</p>
             </div>
 
             {/* Wooden shelf effect */}
@@ -116,7 +120,6 @@ export function HomeView({ eventName, selectedCards, onCardClick }: HomeViewProp
               <h2 className="text-7xl font-serif font-black text-amber-600 tracking-widest drop-shadow-lg" style={{ letterSpacing: '0.1em' }}>
                 II • BOSQICH
               </h2>
-              <p className="text-amber-300 text-2xl mt-4 font-light tracking-wider">Depths of Reflection</p>
             </div>
 
             {/* Wooden shelf effect */}
@@ -139,9 +142,6 @@ export function HomeView({ eventName, selectedCards, onCardClick }: HomeViewProp
 
         {/* Footer */}
         <div className="text-center pt-12">
-          <p className="text-amber-200 opacity-75 font-light tracking-widest text-2xl">
-            Select a Volume to Explore Its Contents
-          </p>
         </div>
       </div>
     </div>

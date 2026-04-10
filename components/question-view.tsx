@@ -70,7 +70,7 @@ export function QuestionView({ bosqich, cardNumber, onBack, onDone }: QuestionVi
             onClick={onBack}
             className="text-amber-300 hover:text-amber-200 font-light tracking-widest transition-colors flex items-center gap-3 text-2xl"
           >
-            ← Return to Library
+            ← Orqaga qaytish
           </button>
         </div>
 
@@ -78,7 +78,7 @@ export function QuestionView({ bosqich, cardNumber, onBack, onDone }: QuestionVi
         <div className="flex-1 flex flex-col items-center justify-center gap-16 px-12">
           {/* Book Title with Ornate Parchment Frame */}
           <div className="text-center">
-            <div 
+            <div
               className="inline-block relative px-16 py-10 rounded-lg shadow-2xl border-4 border-amber-700"
               style={{
                 background: `linear-gradient(135deg, rgba(184, 134, 11, 0.15) 0%, rgba(160, 120, 50, 0.1) 100%), 
@@ -116,7 +116,7 @@ export function QuestionView({ bosqich, cardNumber, onBack, onDone }: QuestionVi
                   <div className="flex items-start gap-6 justify-center">
                     {/* Large ornate number badge */}
                     <div className="flex-shrink-0 relative w-20 h-20 flex items-center justify-center">
-                      <div 
+                      <div
                         className="absolute inset-0 rounded-full border-4 border-amber-700 shadow-lg"
                         style={{
                           background: `radial-gradient(circle at 30% 30%, rgba(184, 134, 11, 0.4), rgba(184, 134, 11, 0.1))`,
@@ -151,10 +151,9 @@ export function QuestionView({ bosqich, cardNumber, onBack, onDone }: QuestionVi
                         transition-all duration-300 transform
                         flex items-center justify-center
                         shadow-2xl hover:shadow-xl
-                        ${
-                          selectedAnswers[qIndex] === optionNum
-                            ? 'scale-110 bg-amber-600 text-gray-900 border-4 border-amber-400'
-                            : 'bg-amber-700 hover:bg-amber-600 text-amber-50 border-4 border-amber-600 hover:scale-105'
+                        ${selectedAnswers[qIndex] === optionNum
+                          ? 'scale-110 bg-amber-600 text-gray-900 border-4 border-amber-400'
+                          : 'bg-amber-700 hover:bg-amber-600 text-amber-50 border-4 border-amber-600 hover:scale-105'
                         }
                       `}
                       style={{
@@ -196,7 +195,7 @@ export function QuestionView({ bosqich, cardNumber, onBack, onDone }: QuestionVi
               drop-shadow-lg
             "
           >
-            ✓ Mark as Read
+            ✓ Tayyor
           </button>
         </div>
       </div>
