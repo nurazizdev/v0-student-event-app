@@ -1,6 +1,6 @@
 'use client';
 
-import { motion, AnimatePresence } from 'framer-motion';
+import { motion } from 'framer-motion';
 import { useState, useEffect, useRef } from 'react';
 import { questionsData } from '@/lib/questions-data';
 
@@ -26,53 +26,54 @@ const pageEnter = {
 /** Roman numerals for the pocket watch */
 const ROMAN_NUMERALS = ['XII', 'I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII', 'IX', 'X', 'XI'];
 
-/** Gothic Pocket Watch Countdown Timer */
+/** Gothic Pocket Watch Countdown Timer - Click to Start */
 function GothicTimer({ 
-  isActive, 
   isBlue,
   questionIndex,
 }: { 
-  isActive: boolean; 
   isBlue: boolean;
   questionIndex: number;
 }) {
   const [timeLeft, setTimeLeft] = useState(10);
+  const [isRunning, setIsRunning] = useState(false);
   const [isExpired, setIsExpired] = useState(false);
   const timerRef = useRef<NodeJS.Timeout | null>(null);
-  const hasStartedRef = useRef(false);
 
-  const accent = isBlue ? '#3b82f6' : '#ef4444';
   const goldPrimary = '#c8960c';
   const goldLight = '#e8c96a';
 
-  // Reset timer when question changes or becomes active
+  // Start timer on click
+  const handleStart = () => {
+    if (isRunning || isExpired) return; // Already running or expired
+    
+    setIsRunning(true);
+    setTimeLeft(10);
+    setIsExpired(false);
+
+    timerRef.current = setInterval(() => {
+      setTimeLeft((prev) => {
+        if (prev <= 1) {
+          if (timerRef.current) clearInterval(timerRef.current);
+          setIsExpired(true);
+          setIsRunning(false);
+          return 0;
+        }
+        return prev - 1;
+      });
+    }, 1000);
+  };
+
+  // Cleanup on unmount
   useEffect(() => {
-    if (isActive && !hasStartedRef.current) {
-      hasStartedRef.current = true;
-      setTimeLeft(10);
-      setIsExpired(false);
-
-      timerRef.current = setInterval(() => {
-        setTimeLeft((prev) => {
-          if (prev <= 1) {
-            if (timerRef.current) clearInterval(timerRef.current);
-            setIsExpired(true);
-            return 0;
-          }
-          return prev - 1;
-        });
-      }, 1000);
-    }
-
     return () => {
       if (timerRef.current) clearInterval(timerRef.current);
     };
-  }, [isActive]);
+  }, []);
 
   // Reset when question index changes
   useEffect(() => {
-    hasStartedRef.current = false;
     setTimeLeft(10);
+    setIsRunning(false);
     setIsExpired(false);
     if (timerRef.current) clearInterval(timerRef.current);
   }, [questionIndex]);
@@ -81,17 +82,23 @@ function GothicTimer({
   const circumference = 2 * Math.PI * 68; // radius 68
   const strokeDashoffset = circumference * (1 - progress);
 
+  const showClickHint = !isRunning && !isExpired;
+
   return (
     <motion.div
+      onClick={handleStart}
       className="relative flex items-center justify-center flex-shrink-0"
       style={{
         width: 'clamp(120px, 14vw, 180px)',
         height: 'clamp(120px, 14vw, 180px)',
+        cursor: showClickHint ? 'pointer' : 'default',
       }}
+      whileHover={showClickHint ? { scale: 1.05 } : {}}
+      whileTap={showClickHint ? { scale: 0.98 } : {}}
       animate={isExpired ? { 
         boxShadow: ['0 0 20px rgba(220,38,38,0.3)', '0 0 40px rgba(220,38,38,0.6)', '0 0 20px rgba(220,38,38,0.3)']
       } : {}}
-      transition={isExpired ? { repeat: Infinity, duration: 1.5 } : {}}
+      transition={isExpired ? { repeat: Infinity, duration: 1.5 } : { type: 'spring', stiffness: 300 }}
     >
       {/* Outer ornate ring */}
       <div
@@ -206,7 +213,7 @@ function GothicTimer({
             letterSpacing: '0.15em',
           }}
         >
-          {isExpired ? "Vaqt tugadi" : "soniya"}
+          {isExpired ? "Vaqt tugadi" : showClickHint ? "Boshlash" : "soniya"}
         </span>
       </div>
 
@@ -241,128 +248,9 @@ function GothicTimer({
   );
 }
 
-/** Illuminated wax-seal selection button */
-function WaxSeal({
-  num,
-  selected,
-  isBlue,
-  onClick,
-}: {
-  num: number;
-  selected: boolean;
-  isBlue: boolean;
-  onClick: () => void;
-}) {
-  const accentActive = isBlue ? '#3b82f6' : '#dc2626';
-  const accentIdle = '#c8960c';
-
-  return (
-    <motion.button
-      onClick={onClick}
-      whileHover={{ scale: 1.12, y: -4 }}
-      whileTap={{ scale: 0.96 }}
-      transition={{ type: 'spring', stiffness: 320, damping: 22 }}
-      className="relative focus:outline-none"
-      style={{
-        width: 'clamp(72px, 9vw, 120px)',
-        height: 'clamp(72px, 9vw, 120px)',
-      }}
-    >
-      {/* Outer glow when selected */}
-      <AnimatePresence>
-        {selected && (
-          <motion.div
-            key="glow"
-            className="absolute -inset-3 rounded-full blur-xl pointer-events-none"
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 0.7 }}
-            exit={{ opacity: 0 }}
-            style={{ background: `radial-gradient(circle, ${accentActive}88, transparent 70%)` }}
-          />
-        )}
-      </AnimatePresence>
-
-      {/* Wax seal body - hexagonal-ish via clip-path */}
-      <div
-        className="relative w-full h-full flex items-center justify-center"
-        style={{
-          clipPath: 'polygon(50% 0%, 93% 25%, 93% 75%, 50% 100%, 7% 75%, 7% 25%)',
-          background: selected
-            ? `radial-gradient(circle at 35% 35%, ${accentActive}cc, ${accentActive}88)`
-            : `radial-gradient(circle at 35% 35%, #8b6508cc, #4a3204aa)`,
-          boxShadow: selected
-            ? `0 4px 20px ${accentActive}88`
-            : '0 4px 16px rgba(0,0,0,0.6)',
-          transition: 'background 0.3s',
-        }}
-      >
-        {/* Inner texture */}
-        <div
-          className="absolute inset-0"
-          style={{
-            clipPath: 'inherit',
-            backgroundImage: `repeating-radial-gradient(circle at 50% 50%, transparent 0, transparent 4px, rgba(0,0,0,0.08) 5px)`,
-          }}
-        />
-        {/* Center ring */}
-        <div
-          className="absolute rounded-full border"
-          style={{
-            width: '55%',
-            height: '55%',
-            borderColor: selected ? `${accentActive}99` : `${accentIdle}66`,
-          }}
-        />
-        <span
-          className="font-serif font-black relative z-10"
-          style={{
-            fontSize: 'clamp(1.4rem, 3vw, 2.4rem)',
-            color: selected ? '#fff' : '#f5e6c0',
-            textShadow: selected ? `0 0 12px ${accentActive}` : '0 1px 4px rgba(0,0,0,0.8)',
-          }}
-        >
-          {num}
-        </span>
-      </div>
-    </motion.button>
-  );
-}
-
 export function QuestionView({ bosqich, cardNumber, onBack, onDone }: QuestionViewProps) {
   const card = questionsData.find((c) => c.bosqich === bosqich && c.number === cardNumber);
-  const [selectedAnswers, setSelectedAnswers] = useState<number[]>([]);
-  const [activeQuestionIndex, setActiveQuestionIndex] = useState<number>(-1);
   const isBlue = bosqich === 1;
-  const sectionRefs = useRef<(HTMLElement | null)[]>([]);
-
-  // Track which question is currently in view using IntersectionObserver
-  useEffect(() => {
-    if (!card) return;
-
-    const observers: IntersectionObserver[] = [];
-
-    sectionRefs.current.forEach((section, index) => {
-      if (!section) return;
-
-      const observer = new IntersectionObserver(
-        (entries) => {
-          entries.forEach((entry) => {
-            if (entry.isIntersecting && entry.intersectionRatio > 0.5) {
-              setActiveQuestionIndex(index);
-            }
-          });
-        },
-        { threshold: 0.5 }
-      );
-
-      observer.observe(section);
-      observers.push(observer);
-    });
-
-    return () => {
-      observers.forEach((obs) => obs.disconnect());
-    };
-  }, [card]);
 
   if (!card) {
     return (
@@ -492,7 +380,6 @@ export function QuestionView({ bosqich, cardNumber, onBack, onDone }: QuestionVi
       {card.questions.map((question, qIndex) => (
         <section
           key={qIndex}
-          ref={(el) => { sectionRefs.current[qIndex] = el; }}
           className="relative z-10 w-full h-screen flex flex-col items-center justify-center overflow-hidden px-8"
           style={SECTION_STYLE}
         >
@@ -507,7 +394,6 @@ export function QuestionView({ bosqich, cardNumber, onBack, onDone }: QuestionVi
             {/* Gothic Timer + Question text */}
             <div className="flex flex-col items-center gap-8">
               <GothicTimer 
-                isActive={activeQuestionIndex === qIndex} 
                 isBlue={isBlue} 
                 questionIndex={qIndex}
               />
@@ -548,23 +434,6 @@ export function QuestionView({ bosqich, cardNumber, onBack, onDone }: QuestionVi
                   {question}
                 </p>
               </div>
-            </div>
-
-            {/* Wax seal selection buttons */}
-            <div className="flex items-center justify-center gap-8 flex-wrap">
-              {[1, 2, 3].map((optionNum) => (
-                <WaxSeal
-                  key={optionNum}
-                  num={optionNum}
-                  selected={selectedAnswers[qIndex] === optionNum}
-                  isBlue={isBlue}
-                  onClick={() => {
-                    const next = [...selectedAnswers];
-                    next[qIndex] = optionNum;
-                    setSelectedAnswers(next);
-                  }}
-                />
-              ))}
             </div>
           </motion.div>
         </section>
