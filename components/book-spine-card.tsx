@@ -1,5 +1,8 @@
 'use client';
 
+import { motion, useMotionValue, useTransform, useSpring } from 'framer-motion';
+import { useRef } from 'react';
+
 interface BookSpineCardProps {
   bosqich: 1 | 2;
   number: 1 | 2 | 3 | 4 | 5 | 6 | 7;
@@ -9,107 +12,172 @@ interface BookSpineCardProps {
 
 export function BookSpineCard({ bosqich, number, isSelected, onClick }: BookSpineCardProps) {
   const isBlue = bosqich === 1;
+  const ref = useRef<HTMLButtonElement>(null);
+
+  const x = useMotionValue(0);
+  const y = useMotionValue(0);
+
+  const rotateX = useSpring(useTransform(y, [-1, 1], [12, -12]), { stiffness: 300, damping: 30 });
+  const rotateY = useSpring(useTransform(x, [-1, 1], [-14, 14]), { stiffness: 300, damping: 30 });
+  const glowX = useTransform(x, [-1, 1], ['0%', '100%']);
+  const glowY = useTransform(y, [-1, 1], ['0%', '100%']);
+
+  function handleMouseMove(e: React.MouseEvent<HTMLButtonElement>) {
+    if (isSelected) return;
+    const rect = ref.current?.getBoundingClientRect();
+    if (!rect) return;
+    const cx = (e.clientX - rect.left) / rect.width - 0.5;
+    const cy = (e.clientY - rect.top) / rect.height - 0.5;
+    x.set(cx * 2);
+    y.set(cy * 2);
+  }
+
+  function handleMouseLeave() {
+    x.set(0);
+    y.set(0);
+  }
+
+  const baseColor = isBlue
+    ? { from: '#0f1f3d', mid: '#1a3a6e', to: '#0a1526', border: '#1e3a8a', accent: '#3b82f6' }
+    : { from: '#3d0f0f', mid: '#6e1a1a', to: '#260a0a', border: '#991b1b', accent: '#ef4444' };
 
   return (
-    <button
+    <motion.button
+      ref={ref}
       onClick={onClick}
       disabled={isSelected}
-      className={`
-        relative h-80 w-32 cursor-pointer transition-all duration-500 transform
-        ${isSelected ? 'opacity-40 cursor-not-allowed' : 'hover:scale-125 hover:-translate-y-4'}
-        focus:outline-none
-        group
-      `}
+      onMouseMove={handleMouseMove}
+      onMouseLeave={handleMouseLeave}
+      className="relative focus:outline-none group"
+      style={{
+        width: 'clamp(72px, 8vw, 112px)',
+        height: 'clamp(200px, 22vw, 320px)',
+        perspective: '1000px',
+        cursor: isSelected ? 'not-allowed' : 'pointer',
+        opacity: isSelected ? 0.35 : 1,
+      }}
+      whileHover={isSelected ? {} : { y: -16, scale: 1.06 }}
+      transition={{ type: 'spring', stiffness: 260, damping: 22 }}
     >
-      {/* 3D perspective with depth */}
-      <div className="relative w-full h-full" style={{ perspective: '1200px' }}>
-        {/* Shadow/depth layer */}
-        <div
-          className={`
-            absolute inset-0 rounded-lg opacity-60 blur-xl
-            ${isBlue ? 'bg-blue-900' : 'bg-red-900'}
-          `}
-        ></div>
+      <motion.div
+        className="relative w-full h-full"
+        style={{
+          rotateX: isSelected ? 0 : rotateX,
+          rotateY: isSelected ? 0 : rotateY,
+          transformStyle: 'preserve-3d',
+        }}
+      >
+        {/* Ambient glow behind book */}
+        <motion.div
+          className="absolute -inset-3 rounded-xl blur-2xl"
+          style={{
+            background: `radial-gradient(ellipse at center, ${baseColor.accent}55, transparent 70%)`,
+            opacity: isSelected ? 0 : undefined,
+          }}
+          initial={{ opacity: 0 }}
+          whileHover={{ opacity: 0.7 }}
+          transition={{ duration: 0.3 }}
+        />
 
-        {/* Main spine with enhanced 3D effect */}
+        {/* Main book spine */}
         <div
-          className={`
-            absolute inset-0 rounded-lg shadow-2xl border-2
-            transition-all duration-500
-            flex flex-col items-center justify-between p-3
-            overflow-hidden
-            ${
-              isBlue
-                ? 'bg-gradient-to-br from-blue-950 via-blue-900 to-blue-950 border-amber-700'
-                : 'bg-gradient-to-br from-red-950 via-red-900 to-red-950 border-amber-700'
-            }
-          `}
+          className="absolute inset-0 rounded-md overflow-hidden"
+          style={{
+            background: `linear-gradient(160deg, ${baseColor.from} 0%, ${baseColor.mid} 50%, ${baseColor.to} 100%)`,
+            border: `1.5px solid ${baseColor.border}`,
+            boxShadow: `
+              inset 2px 0 6px rgba(255,255,255,0.06),
+              inset -2px 0 8px rgba(0,0,0,0.5),
+              4px 8px 24px rgba(0,0,0,0.7)
+            `,
+          }}
         >
-          {/* Cracked leather texture overlay */}
+          {/* Leather grain texture */}
           <div
-            className="absolute inset-0 opacity-20"
+            className="absolute inset-0 opacity-30"
             style={{
               backgroundImage: `
-                linear-gradient(45deg, transparent 48%, rgba(0,0,0,0.3) 49%, rgba(0,0,0,0.3) 51%, transparent 52%),
-                linear-gradient(-45deg, transparent 48%, rgba(0,0,0,0.3) 49%, rgba(0,0,0,0.3) 51%, transparent 52%),
-                linear-gradient(25deg, transparent 48%, rgba(255,255,255,0.1) 49%, rgba(255,255,255,0.1) 51%, transparent 52%)
+                repeating-linear-gradient(
+                  0deg,
+                  transparent,
+                  transparent 3px,
+                  rgba(0,0,0,0.15) 3px,
+                  rgba(0,0,0,0.15) 4px
+                ),
+                repeating-linear-gradient(
+                  90deg,
+                  transparent,
+                  transparent 6px,
+                  rgba(255,255,255,0.03) 6px,
+                  rgba(255,255,255,0.03) 7px
+                )
               `,
-              backgroundSize: '80px 80px, 80px 80px, 120px 120px',
             }}
-          ></div>
+          />
 
-          {/* Top gold-leaf decorative band */}
-          <div className="w-full h-2 bg-gradient-to-r from-amber-900 via-amber-600 to-amber-900 rounded-full shadow-lg"></div>
+          {/* Top gold band */}
+          <div
+            className="absolute top-0 left-0 right-0 h-5"
+            style={{
+              background: `linear-gradient(to bottom, #c8960c, #8b6508, #c8960c)`,
+              boxShadow: '0 2px 6px rgba(0,0,0,0.5)',
+            }}
+          />
 
-          {/* Number with cinematic glow effect */}
-          <div className="text-center flex-1 flex items-center justify-center relative z-10">
-            <div
-              className={`
-                absolute inset-0 rounded-full opacity-20 blur-2xl
-                ${isBlue ? 'bg-blue-400' : 'bg-red-400'}
-              `}
-            ></div>
+          {/* Bottom gold band */}
+          <div
+            className="absolute bottom-0 left-0 right-0 h-5"
+            style={{
+              background: `linear-gradient(to top, #c8960c, #8b6508, #c8960c)`,
+              boxShadow: '0 -2px 6px rgba(0,0,0,0.5)',
+            }}
+          />
+
+          {/* Left spine shadow */}
+          <div className="absolute left-0 top-0 bottom-0 w-3"
+            style={{ background: 'linear-gradient(to right, rgba(0,0,0,0.6), transparent)' }}
+          />
+
+          {/* Shine / specular highlight — follows mouse */}
+          <motion.div
+            className="absolute inset-0 pointer-events-none"
+            style={{
+              background: `radial-gradient(circle at ${glowX} ${glowY}, rgba(255,255,255,0.08) 0%, transparent 60%)`,
+            }}
+          />
+
+          {/* Number */}
+          <div className="absolute inset-0 flex items-center justify-center">
             <span
-              className={`
-                text-7xl font-serif font-black tracking-tighter
-                drop-shadow-lg
-                ${isSelected ? 'line-through text-gray-600' : 'text-amber-100'}
-              `}
+              className="font-serif font-black select-none"
+              style={{
+                fontSize: 'clamp(2.5rem, 5vw, 4.5rem)',
+                color: isSelected ? '#555' : '#f5e6c0',
+                textDecoration: isSelected ? 'line-through' : 'none',
+                textShadow: isSelected ? 'none' : '0 0 20px rgba(200,150,12,0.6), 0 2px 4px rgba(0,0,0,0.8)',
+                letterSpacing: '-0.02em',
+              }}
             >
               {number}
             </span>
           </div>
 
-          {/* Bottom gold-leaf decorative band */}
-          <div className="w-full h-2 bg-gradient-to-r from-amber-900 via-amber-600 to-amber-900 rounded-full shadow-lg"></div>
-
-          {/* Ornate filigree corners - larger and more prominent */}
-          <div className="absolute top-2 left-2 w-3 h-3 border-t-2 border-l-2 border-amber-600 opacity-80"></div>
-          <div className="absolute top-2 right-2 w-3 h-3 border-t-2 border-r-2 border-amber-600 opacity-80"></div>
-          <div className="absolute bottom-2 left-2 w-3 h-3 border-b-2 border-l-2 border-amber-600 opacity-80"></div>
-          <div className="absolute bottom-2 right-2 w-3 h-3 border-b-2 border-r-2 border-amber-600 opacity-80"></div>
-
-          {/* Left spine shadow for 3D depth */}
-          <div className="absolute left-0 top-0 bottom-0 w-2 bg-gradient-to-r from-black/60 via-black/30 to-transparent rounded-l-lg"></div>
-
-          {/* Right spine highlight */}
-          <div className="absolute right-0 top-0 bottom-0 w-1 bg-gradient-to-l from-white/10 to-transparent rounded-r-lg"></div>
-
-          {/* Top highlight for light reflection */}
-          <div className="absolute top-0 left-0 right-0 h-2 bg-gradient-to-b from-white/15 to-transparent rounded-t-lg"></div>
+          {/* Filigree corners */}
+          {(['top-5 left-1', 'top-5 right-1', 'bottom-5 left-1', 'bottom-5 right-1'] as const).map((pos, i) => (
+            <div
+              key={i}
+              className={`absolute w-3 h-3 ${pos}`}
+              style={{
+                borderTop: i < 2 ? '1px solid #c8960c' : undefined,
+                borderBottom: i >= 2 ? '1px solid #c8960c' : undefined,
+                borderLeft: i % 2 === 0 ? '1px solid #c8960c' : undefined,
+                borderRight: i % 2 === 1 ? '1px solid #c8960c' : undefined,
+                opacity: 0.7,
+              }}
+            />
+          ))}
         </div>
-
-        {/* Enhanced candlelight glow on hover */}
-        {!isSelected && (
-          <div
-            className={`
-              absolute inset-0 rounded-lg opacity-0 group-hover:opacity-40
-              transition-opacity duration-300 blur-xl
-              ${isBlue ? 'bg-blue-400' : 'bg-red-400'}
-            `}
-          ></div>
-        )}
-      </div>
-    </button>
+      </motion.div>
+    </motion.button>
   );
 }

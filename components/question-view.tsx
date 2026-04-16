@@ -1,7 +1,8 @@
 'use client';
 
+import { motion } from 'framer-motion';
+import { useState, useEffect, useRef } from 'react';
 import { questionsData } from '@/lib/questions-data';
-import { useState } from 'react';
 
 interface QuestionViewProps {
   bosqich: 1 | 2;
@@ -10,196 +11,474 @@ interface QuestionViewProps {
   onDone: () => void;
 }
 
+const SECTION_STYLE: React.CSSProperties = {
+  scrollSnapAlign: 'start',
+  scrollSnapStop: 'always',
+};
+
+const BG = 'linear-gradient(160deg, #100d0a 0%, #1c1710 55%, #100d0a 100%)';
+
+const pageEnter = {
+  hidden: { opacity: 0, y: 60 },
+  visible: { opacity: 1, y: 0, transition: { duration: 0.75, ease: [0.22, 1, 0.36, 1] } },
+};
+
+/** Roman numerals for the pocket watch */
+const ROMAN_NUMERALS = ['XII', 'I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII', 'IX', 'X', 'XI'];
+
+/** Gothic Pocket Watch Countdown Timer - Click to Start */
+function GothicTimer({ 
+  isBlue,
+  questionIndex,
+}: { 
+  isBlue: boolean;
+  questionIndex: number;
+}) {
+  const [timeLeft, setTimeLeft] = useState(10);
+  const [isRunning, setIsRunning] = useState(false);
+  const [isExpired, setIsExpired] = useState(false);
+  const timerRef = useRef<NodeJS.Timeout | null>(null);
+
+  const goldPrimary = '#c8960c';
+  const goldLight = '#e8c96a';
+
+  // Start timer on click
+  const handleStart = () => {
+    if (isRunning || isExpired) return; // Already running or expired
+    
+    setIsRunning(true);
+    setTimeLeft(10);
+    setIsExpired(false);
+
+    timerRef.current = setInterval(() => {
+      setTimeLeft((prev) => {
+        if (prev <= 1) {
+          if (timerRef.current) clearInterval(timerRef.current);
+          setIsExpired(true);
+          setIsRunning(false);
+          return 0;
+        }
+        return prev - 1;
+      });
+    }, 1000);
+  };
+
+  // Cleanup on unmount
+  useEffect(() => {
+    return () => {
+      if (timerRef.current) clearInterval(timerRef.current);
+    };
+  }, []);
+
+  // Reset when question index changes
+  useEffect(() => {
+    setTimeLeft(10);
+    setIsRunning(false);
+    setIsExpired(false);
+    if (timerRef.current) clearInterval(timerRef.current);
+  }, [questionIndex]);
+
+  const progress = timeLeft / 10;
+  const circumference = 2 * Math.PI * 68; // radius 68
+  const strokeDashoffset = circumference * (1 - progress);
+
+  const showClickHint = !isRunning && !isExpired;
+
+  return (
+    <motion.div
+      onClick={handleStart}
+      className="relative flex items-center justify-center flex-shrink-0"
+      style={{
+        width: 'clamp(120px, 14vw, 180px)',
+        height: 'clamp(120px, 14vw, 180px)',
+        cursor: showClickHint ? 'pointer' : 'default',
+      }}
+      whileHover={showClickHint ? { scale: 1.05 } : {}}
+      whileTap={showClickHint ? { scale: 0.98 } : {}}
+      animate={isExpired ? { 
+        boxShadow: ['0 0 20px rgba(220,38,38,0.3)', '0 0 40px rgba(220,38,38,0.6)', '0 0 20px rgba(220,38,38,0.3)']
+      } : {}}
+      transition={isExpired ? { repeat: Infinity, duration: 1.5 } : { type: 'spring', stiffness: 300 }}
+    >
+      {/* Outer ornate ring */}
+      <div
+        className="absolute inset-0 rounded-full"
+        style={{
+          background: `
+            radial-gradient(circle at 30% 30%, ${goldLight}22, transparent 50%),
+            linear-gradient(135deg, #2a2218 0%, #1a1510 50%, #0d0a08 100%)
+          `,
+          border: `3px solid ${goldPrimary}`,
+          boxShadow: `
+            0 0 30px rgba(200,150,12,0.25),
+            inset 0 0 20px rgba(0,0,0,0.8),
+            inset 2px 2px 4px rgba(255,255,255,0.05)
+          `,
+        }}
+      />
+
+      {/* Inner decorative ring */}
+      <div
+        className="absolute rounded-full"
+        style={{
+          inset: '8px',
+          border: `1px solid ${goldPrimary}66`,
+        }}
+      />
+
+      {/* Progress ring SVG */}
+      <svg
+        className="absolute"
+        style={{
+          width: '100%',
+          height: '100%',
+          transform: 'rotate(-90deg)',
+        }}
+        viewBox="0 0 160 160"
+      >
+        {/* Background track */}
+        <circle
+          cx="80"
+          cy="80"
+          r="68"
+          fill="none"
+          stroke={`${goldPrimary}22`}
+          strokeWidth="4"
+        />
+        {/* Progress arc */}
+        <motion.circle
+          cx="80"
+          cy="80"
+          r="68"
+          fill="none"
+          stroke={isExpired ? '#dc2626' : goldPrimary}
+          strokeWidth="4"
+          strokeLinecap="round"
+          strokeDasharray={circumference}
+          initial={{ strokeDashoffset: 0 }}
+          animate={{ strokeDashoffset }}
+          transition={{ duration: 0.3, ease: 'linear' }}
+          style={{
+            filter: isExpired ? 'drop-shadow(0 0 8px #dc2626)' : `drop-shadow(0 0 4px ${goldPrimary})`,
+          }}
+        />
+      </svg>
+
+      {/* Roman numeral markers */}
+      {ROMAN_NUMERALS.map((numeral, i) => {
+        const angle = (i * 30 - 90) * (Math.PI / 180);
+        const radius = 52;
+        const x = 50 + radius * Math.cos(angle) * 0.65;
+        const y = 50 + radius * Math.sin(angle) * 0.65;
+        return (
+          <span
+            key={i}
+            className="absolute font-serif"
+            style={{
+              left: `${x}%`,
+              top: `${y}%`,
+              transform: 'translate(-50%, -50%)',
+              fontSize: 'clamp(0.4rem, 0.8vw, 0.6rem)',
+              color: i === 0 ? goldLight : `${goldPrimary}88`,
+              fontWeight: i === 0 ? 700 : 400,
+            }}
+          >
+            {numeral}
+          </span>
+        );
+      })}
+
+      {/* Center time display */}
+      <div className="relative z-10 flex flex-col items-center">
+        <motion.span
+          className="font-serif font-black"
+          style={{
+            fontSize: 'clamp(2rem, 4vw, 3.5rem)',
+            color: isExpired ? '#ef4444' : goldLight,
+            textShadow: isExpired 
+              ? '0 0 20px rgba(239,68,68,0.8)' 
+              : `0 0 16px rgba(200,150,12,0.6)`,
+            lineHeight: 1,
+          }}
+          animate={isExpired ? { scale: [1, 1.05, 1] } : {}}
+          transition={isExpired ? { repeat: Infinity, duration: 0.8 } : {}}
+        >
+          {timeLeft}
+        </motion.span>
+        <span
+          className="font-serif uppercase tracking-widest"
+          style={{
+            fontSize: 'clamp(0.4rem, 0.7vw, 0.55rem)',
+            color: isExpired ? '#ef444488' : `${goldPrimary}aa`,
+            letterSpacing: '0.15em',
+          }}
+        >
+          {isExpired ? "Vaqt tugadi" : showClickHint ? "Boshlash" : "soniya"}
+        </span>
+      </div>
+
+      {/* Ornate top crown/loop */}
+      <div
+        className="absolute"
+        style={{
+          top: '-8px',
+          left: '50%',
+          transform: 'translateX(-50%)',
+          width: '20px',
+          height: '14px',
+          background: `linear-gradient(to bottom, ${goldLight}, ${goldPrimary})`,
+          borderRadius: '10px 10px 4px 4px',
+          boxShadow: `0 2px 6px rgba(0,0,0,0.5)`,
+        }}
+      >
+        <div
+          className="absolute"
+          style={{
+            top: '3px',
+            left: '50%',
+            transform: 'translateX(-50%)',
+            width: '10px',
+            height: '6px',
+            background: '#1a1510',
+            borderRadius: '5px 5px 2px 2px',
+          }}
+        />
+      </div>
+    </motion.div>
+  );
+}
+
 export function QuestionView({ bosqich, cardNumber, onBack, onDone }: QuestionViewProps) {
   const card = questionsData.find((c) => c.bosqich === bosqich && c.number === cardNumber);
-  const [selectedAnswers, setSelectedAnswers] = useState<number[]>([]);
+  const isBlue = bosqich === 1;
 
   if (!card) {
     return (
-      <div className="min-h-screen w-full bg-gray-950 flex items-center justify-center">
-        <p className="text-amber-100 font-serif text-2xl">Card not found</p>
+      <div className="w-full h-screen flex items-center justify-center" style={{ background: BG }}>
+        <p className="font-serif text-2xl text-amber-100">Karta topilmadi</p>
       </div>
     );
   }
 
+  const accentColor = isBlue ? '#3b82f6' : '#ef4444';
+  const accentGlow = isBlue ? 'rgba(59,130,246,0.3)' : 'rgba(239,68,68,0.3)';
+
   return (
-    <div
-      className="min-h-screen w-full flex flex-col p-8"
-      style={{
-        background: `linear-gradient(135deg, #1a1410 0%, #2d2620 50%, #1a1410 100%)`,
-        backgroundAttachment: 'fixed',
-      }}
-    >
-      {/* Cinematic flickering candlelight overlay */}
-      <div className="fixed inset-0 pointer-events-none" style={{
-        background: `radial-gradient(ellipse at center, rgba(184, 134, 11, 0.1) 0%, rgba(0, 0, 0, 0.4) 100%)`,
-        animation: 'flicker 4s ease-in-out infinite',
-      }}></div>
+    <div style={{ background: BG }}>
+      {/* Vignette */}
+      <div
+        aria-hidden
+        className="pointer-events-none fixed inset-0 z-20"
+        style={{
+          background: `radial-gradient(ellipse at 50% 50%, transparent 45%, rgba(0,0,0,0.82) 100%)`,
+        }}
+      />
 
-      {/* Parchment texture overlay */}
-      <div className="fixed inset-0 pointer-events-none opacity-5" style={{
-        backgroundImage: `repeating-linear-gradient(
-          90deg,
-          transparent,
-          transparent 2px,
-          rgba(255, 255, 255, 0.5) 2px,
-          rgba(255, 255, 255, 0.5) 4px
-        )`,
-      }}></div>
+      {/* Ambient colour wash */}
+      <div
+        aria-hidden
+        className="pointer-events-none fixed inset-0 z-0"
+        style={{
+          background: `radial-gradient(ellipse 70% 50% at 50% 50%, ${accentGlow} 0%, transparent 100%)`,
+        }}
+      />
 
-      {/* Victorian botanical watermark */}
-      <div className="fixed inset-0 pointer-events-none opacity-3" style={{
-        backgroundImage: `radial-gradient(ellipse at 20% 80%, rgba(184, 134, 11, 0.3) 0%, transparent 50%),
-                          radial-gradient(ellipse at 80% 20%, rgba(184, 134, 11, 0.3) 0%, transparent 50%)`,
-      }}></div>
-
-      <style>{`
-        @keyframes flicker {
-          0%, 100% { opacity: 0.95; }
-          25% { opacity: 0.92; }
-          50% { opacity: 0.98; }
-          75% { opacity: 0.93; }
-        }
-      `}</style>
-
-      {/* Content */}
-      <div className="relative z-10 flex flex-col h-full">
-        {/* Header with Back Button */}
-        <div className="mb-8">
-          <button
+      {/* ── SECTION 1: Book Title ──────────────────────────────── */}
+      <section
+        className="relative z-10 w-full h-screen flex flex-col overflow-hidden"
+        style={SECTION_STYLE}
+      >
+        {/* Back button */}
+        <div className="flex-shrink-0 pt-8 px-10">
+          <motion.button
             onClick={onBack}
-            className="text-amber-300 hover:text-amber-200 font-light tracking-widest transition-colors flex items-center gap-3 text-2xl"
+            className="font-serif font-light flex items-center gap-3 focus:outline-none"
+            style={{
+              color: '#a0856a',
+              fontSize: 'clamp(0.9rem, 1.5vw, 1.2rem)',
+              letterSpacing: '0.1em',
+            }}
+            whileHover={{ color: '#d4b896', x: -4 }}
+            transition={{ duration: 0.2 }}
           >
-            ← Return to Library
-          </button>
+            <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+              <path d="M13 4L7 10L13 16" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
+            </svg>
+            Yopish
+          </motion.button>
         </div>
 
-        {/* Main Content */}
-        <div className="flex-1 flex flex-col items-center justify-center gap-16 px-12">
-          {/* Book Title with Ornate Parchment Frame */}
-          <div className="text-center">
-            <div 
-              className="inline-block relative px-16 py-10 rounded-lg shadow-2xl border-4 border-amber-700"
+        {/* Centered book title */}
+        <div className="flex-1 flex items-center justify-center px-8">
+          <motion.div
+            variants={pageEnter}
+            initial="hidden"
+            animate="visible"
+            className="flex flex-col items-center gap-8 text-center"
+          >
+            {/* Decorative top ornament */}
+            <svg width="60" height="24" viewBox="0 0 60 24" fill="none">
+              <path d="M0 12H24M36 12H60" stroke="#c8960c" strokeWidth="1" />
+              <path d="M28 4L30 12L32 4L30 1L28 4Z" fill="#c8960c" />
+              <circle cx="30" cy="16" r="2" fill="#c8960c" fillOpacity="0.6" />
+            </svg>
+
+            <p
+              className="font-serif uppercase tracking-widest"
               style={{
-                background: `linear-gradient(135deg, rgba(184, 134, 11, 0.15) 0%, rgba(160, 120, 50, 0.1) 100%), 
-                           linear-gradient(to bottom, #2d2620, #1a1410)`,
-                boxShadow: `0 0 40px rgba(184, 134, 11, 0.3), inset 0 0 20px rgba(184, 134, 11, 0.1)`,
+                fontSize: 'clamp(0.65rem, 1.2vw, 0.9rem)',
+                color: accentColor,
+                letterSpacing: '0.35em',
               }}
             >
-              {/* Corner ornaments */}
-              <div className="absolute -top-3 -left-3 w-6 h-6 border-t-4 border-l-4 border-amber-700"></div>
-              <div className="absolute -top-3 -right-3 w-6 h-6 border-t-4 border-r-4 border-amber-700"></div>
-              <div className="absolute -bottom-3 -left-3 w-6 h-6 border-b-4 border-l-4 border-amber-700"></div>
-              <div className="absolute -bottom-3 -right-3 w-6 h-6 border-b-4 border-r-4 border-amber-700"></div>
+              {isBlue ? 'I · Bosqich' : 'II · Bosqich'} — Kitob №{cardNumber}
+            </p>
 
-              <p className="text-amber-50 font-serif text-6xl font-black leading-tight tracking-wider drop-shadow-lg">
-                {card.bookName}
-              </p>
+            <h1
+              className="font-serif font-black text-balance"
+              style={{
+                fontSize: 'clamp(2rem, 5.5vw, 5.5rem)',
+                lineHeight: 1.15,
+                letterSpacing: '0.04em',
+                background: 'linear-gradient(135deg, #e8c96a 0%, #f5e6a3 30%, #c8960c 55%, #f0d882 80%, #b8820a 100%)',
+                WebkitBackgroundClip: 'text',
+                WebkitTextFillColor: 'transparent',
+                backgroundClip: 'text',
+                filter: 'drop-shadow(0 2px 16px rgba(200,150,12,0.4))',
+                maxWidth: '80vw',
+              }}
+            >
+              {card.bookName}
+            </h1>
+
+            {/* Ornate border frame lines */}
+            <div className="flex items-center gap-5 w-full justify-center">
+              <div className="h-px flex-1" style={{ maxWidth: '160px', background: `linear-gradient(to right, transparent, ${accentColor})` }} />
+              <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
+                <circle cx="7" cy="7" r="3" fill={accentColor} fillOpacity="0.6" />
+                <circle cx="7" cy="7" r="6" stroke={accentColor} strokeWidth="0.8" />
+              </svg>
+              <div className="h-px flex-1" style={{ maxWidth: '160px', background: `linear-gradient(to left, transparent, ${accentColor})` }} />
             </div>
-          </div>
 
-          {/* Hand-inked calligraphy style divider */}
-          <div className="flex items-center justify-center gap-6 w-full max-w-4xl py-4">
-            <div className="flex-1 h-1 bg-gradient-to-r from-transparent via-amber-700 to-transparent"></div>
-            <svg className="w-8 h-8 text-amber-700 flex-shrink-0" fill="currentColor" viewBox="0 0 24 24">
-              <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2z" />
-            </svg>
-            <div className="flex-1 h-1 bg-gradient-to-l from-transparent via-amber-700 to-transparent"></div>
-          </div>
-
-          {/* Questions with Wax-Seal Option Buttons */}
-          <div className="w-full max-w-5xl space-y-20">
-            {card.questions.map((question, qIndex) => (
-              <div key={qIndex} className="flex flex-col items-center gap-8">
-                {/* Question display */}
-                <div className="text-center max-w-3xl">
-                  <div className="flex items-start gap-6 justify-center">
-                    {/* Large ornate number badge */}
-                    <div className="flex-shrink-0 relative w-20 h-20 flex items-center justify-center">
-                      <div 
-                        className="absolute inset-0 rounded-full border-4 border-amber-700 shadow-lg"
-                        style={{
-                          background: `radial-gradient(circle at 30% 30%, rgba(184, 134, 11, 0.4), rgba(184, 134, 11, 0.1))`,
-                        }}
-                      ></div>
-                      <span className="text-6xl font-serif font-black text-amber-100 relative z-10">
-                        {qIndex + 1}
-                      </span>
-                    </div>
-
-                    {/* Question text */}
-                    <div className="flex-1 text-left pt-2">
-                      <p className="text-4xl font-serif font-light text-amber-50 leading-relaxed">
-                        {question}
-                      </p>
-                    </div>
-                  </div>
-                </div>
-
-                {/* Wax-seal answer options */}
-                <div className="flex gap-12 justify-center flex-wrap">
-                  {[1, 2, 3].map((optionNum) => (
-                    <button
-                      key={optionNum}
-                      onClick={() => {
-                        const newAnswers = [...selectedAnswers];
-                        newAnswers[qIndex] = optionNum;
-                        setSelectedAnswers(newAnswers);
-                      }}
-                      className={`
-                        relative w-36 h-36 rounded-full font-serif font-black text-5xl
-                        transition-all duration-300 transform
-                        flex items-center justify-center
-                        shadow-2xl hover:shadow-xl
-                        ${
-                          selectedAnswers[qIndex] === optionNum
-                            ? 'scale-110 bg-amber-600 text-gray-900 border-4 border-amber-400'
-                            : 'bg-amber-700 hover:bg-amber-600 text-amber-50 border-4 border-amber-600 hover:scale-105'
-                        }
-                      `}
-                      style={{
-                        background: selectedAnswers[qIndex] === optionNum
-                          ? `radial-gradient(circle at 30% 30%, rgba(255, 200, 100, 0.6), #B8860B)`
-                          : `radial-gradient(circle at 30% 30%, rgba(184, 134, 11, 0.5), #92620A)`,
-                        clipPath: 'polygon(50% 0%, 100% 38%, 82% 100%, 50% 85%, 18% 100%, 0% 38%)',
-                      }}
-                    >
-                      <span className="drop-shadow-lg">{optionNum}</span>
-                      {selectedAnswers[qIndex] === optionNum && (
-                        <div className="absolute inset-0 rounded-full border-4 border-amber-300 animate-pulse"></div>
-                      )}
-                    </button>
-                  ))}
-                </div>
-              </div>
-            ))}
-          </div>
-
-          {/* Decorative footer divider */}
-          <div className="flex items-center justify-center gap-4 pt-16">
-            <div className="w-20 h-1 bg-gradient-to-r from-transparent to-amber-700"></div>
-            <div className="w-3 h-3 bg-amber-700 rounded-full"></div>
-            <div className="w-20 h-1 bg-gradient-to-l from-transparent to-amber-700"></div>
-          </div>
+            {/* Scroll hint */}
+            <motion.div
+              className="flex flex-col items-center gap-2 mt-2"
+              animate={{ y: [0, 8, 0] }}
+              transition={{ repeat: Infinity, duration: 2, ease: 'easeInOut' }}
+              style={{ color: '#7a6040' }}
+            >
+              <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+                <path d="M4 7L10 13L16 7" stroke="#c8960c" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
+              </svg>
+            </motion.div>
+          </motion.div>
         </div>
+      </section>
 
-        {/* Completion Button */}
-        <div className="flex gap-8 justify-center mt-16 flex-wrap">
-          <button
-            onClick={onDone}
-            className="
-              px-16 py-6 rounded-lg border-4 border-amber-600
-              bg-amber-600 hover:bg-amber-700 text-gray-900
-              font-serif font-black text-3xl tracking-wider
-              transition-all duration-300 hover:shadow-2xl
-              transform hover:scale-105 active:scale-95
-              drop-shadow-lg
-            "
+      {/* ── QUESTION SECTIONS ─────────────────────────────────── */}
+      {card.questions.map((question, qIndex) => (
+        <section
+          key={qIndex}
+          className="relative z-10 w-full h-screen flex flex-col items-center justify-center overflow-hidden px-8"
+          style={SECTION_STYLE}
+        >
+          <motion.div
+            className="flex flex-col items-center gap-10 text-center w-full"
+            style={{ maxWidth: '900px' }}
+            variants={pageEnter}
+            initial="hidden"
+            whileInView="visible"
+            viewport={{ once: true }}
           >
-            ✓ Mark as Read
-          </button>
-        </div>
-      </div>
+            {/* Gothic Timer + Question text */}
+            <div className="flex flex-col items-center gap-8">
+              <GothicTimer 
+                isBlue={isBlue} 
+                questionIndex={qIndex}
+              />
+
+              {/* Illuminated manuscript frame */}
+              <div
+                className="relative px-10 py-8"
+                style={{
+                  border: `1px solid ${accentColor}44`,
+                  borderRadius: '2px',
+                  background: `linear-gradient(135deg, rgba(255,255,255,0.03) 0%, rgba(0,0,0,0.3) 100%)`,
+                  boxShadow: `0 0 40px rgba(0,0,0,0.5), inset 0 0 30px rgba(0,0,0,0.3)`,
+                }}
+              >
+                {/* Corner ornaments */}
+                {[
+                  'top-0 left-0 border-t border-l',
+                  'top-0 right-0 border-t border-r',
+                  'bottom-0 left-0 border-b border-l',
+                  'bottom-0 right-0 border-b border-r',
+                ].map((cls, i) => (
+                  <div
+                    key={i}
+                    className={`absolute w-5 h-5 ${cls}`}
+                    style={{ borderColor: accentColor, opacity: 0.6 }}
+                  />
+                ))}
+
+                <p
+                  className="font-serif font-light"
+                  style={{
+                    fontSize: 'clamp(1.1rem, 2.8vw, 2.4rem)',
+                    lineHeight: 1.55,
+                    color: '#e8dcc8',
+                    textAlign: 'center',
+                  }}
+                >
+                  {question}
+                </p>
+              </div>
+            </div>
+          </motion.div>
+        </section>
+      ))}
+
+      {/* ── FINAL SECTION: Tayyor ─────────────────────────────── */}
+      <section
+        className="relative z-10 w-full h-screen flex flex-col items-center justify-center overflow-hidden gap-10"
+        style={SECTION_STYLE}
+      >
+        <motion.div
+          className="flex flex-col items-center gap-8"
+          variants={pageEnter}
+          initial="hidden"
+          whileInView="visible"
+          viewport={{ once: true }}
+        >
+          <p
+            className="font-serif font-light italic"
+            style={{ fontSize: 'clamp(1rem, 2vw, 1.5rem)', color: '#a0856a', letterSpacing: '0.08em' }}
+          >
+            Barcha savollar ko&apos;rib chiqildi
+          </p>
+
+          <motion.button
+            onClick={onDone}
+            className="font-serif font-black tracking-widest focus:outline-none"
+            style={{
+              fontSize: 'clamp(1rem, 2.2vw, 1.6rem)',
+              letterSpacing: '0.2em',
+              color: '#100d0a',
+              background: 'linear-gradient(135deg, #e8c96a 0%, #c8960c 50%, #e8c96a 100%)',
+              border: 'none',
+              padding: 'clamp(14px, 2vw, 22px) clamp(36px, 5vw, 72px)',
+              borderRadius: '2px',
+              boxShadow: '0 4px 24px rgba(200,150,12,0.4)',
+            }}
+            whileHover={{ scale: 1.05, boxShadow: '0 8px 36px rgba(200,150,12,0.6)' }}
+            whileTap={{ scale: 0.97 }}
+            transition={{ type: 'spring', stiffness: 300, damping: 20 }}
+          >
+            TAYYOR
+          </motion.button>
+        </motion.div>
+      </section>
     </div>
   );
 }

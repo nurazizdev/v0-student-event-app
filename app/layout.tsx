@@ -1,5 +1,5 @@
 import type { Metadata } from 'next'
-import { Geist, Geist_Mono, Cormorant_Garamond, Playfair_Display } from 'next/font/google'
+import { Geist, Geist_Mono, Cormorant_Garamond, Playfair_Display, Cinzel } from 'next/font/google'
 import { Analytics } from '@vercel/analytics/next'
 import './globals.css'
 
@@ -7,10 +7,11 @@ const _geist = Geist({ subsets: ["latin"] });
 const _geistMono = Geist_Mono({ subsets: ["latin"] });
 const _cormorant = Cormorant_Garamond({ subsets: ["latin"], weight: ["400", "500", "600", "700"] });
 const _playfair = Playfair_Display({ subsets: ["latin"], weight: ["400", "700", "900"] });
+const _cinzel = Cinzel({ subsets: ["latin"], weight: ["400", "700", "900"] });
 
 export const metadata: Metadata = {
-  title: 'Grand Student Event 2025',
-  description: 'Interactive student event card selection',
+  title: "Kitobxonlik tanlovi",
+  description: "Kitob o'qigan el - jaholatni yengadi!",
   generator: 'v0.app',
   icons: {
     icon: [
@@ -37,8 +38,8 @@ export default function RootLayout({
   children: React.ReactNode
 }>) {
   return (
-    <html lang="en">
-      <body className="font-sans antialiased">
+    <html lang="en" className="h-full">
+      <body className="font-sans antialiased h-full overflow-hidden">
         {children}
         {process.env.NODE_ENV === 'production' && <Analytics />}
       </body>

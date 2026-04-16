@@ -76,7 +76,7 @@
 
 @theme inline {
   --font-sans: 'Cormorant Garamond', 'Geist', 'Geist Fallback';
-  --font-serif: 'Playfair Display', 'Cormorant Garamond', serif;
+  --font-serif: 'Cinzel', 'Playfair Display', 'Cormorant Garamond', serif;
   --font-mono: 'Geist Mono', 'Geist Mono Fallback';
   --color-background: var(--background);
   --color-foreground: var(--foreground);
@@ -117,8 +117,17 @@
 }
 
 @layer base {
+  html, body {
+    height: 100%;
+    overflow: hidden;
+  }
   * {
     @apply border-border outline-ring/50;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+  }
+  *::-webkit-scrollbar {
+    display: none;
   }
   body {
     @apply bg-background text-foreground;
